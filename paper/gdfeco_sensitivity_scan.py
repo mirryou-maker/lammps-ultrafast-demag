@@ -83,7 +83,9 @@ def main():
         pts = sorted(pts, key=lambda r: r[1])
         xs = [r[1] for r in pts]
         ps = [r[4] for r in pts]
-        err = [[r[4] - r[5] for r in pts], [r[6] - r[4] for r in pts]]
+        # clamp: at p=1.0 the Wilson bound can undershoot p by float epsilon
+        err = [[max(0.0, r[4] - r[5]) for r in pts],
+               [max(0.0, r[6] - r[4]) for r in pts]]
         ax.errorbar(xs, ps, yerr=err, marker=marker, capsize=3, label=param)
     ax.set_xlabel("parameter scale factor (x literature value)")
     ax.set_ylabel("switching probability (Wilson 95% CI)")
