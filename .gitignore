@@ -1,0 +1,35 @@
+﻿# Whitelist approach: only demagnetization-related sources, scripts, docs,
+# and small result files are tracked. Everything else (raw run data, logs,
+# dumps, venvs, unrelated water/B-field research files) stays local.
+*
+
+# --- top level ---
+!.gitignore
+!README.md
+!LICENSE
+!install.sh
+!install.ps1
+!SPIN_Package_Research.md
+
+# --- LAMMPS extension sources ---
+!src/
+src/*
+!src/fix_langevin_spin_ttm.cpp
+!src/fix_langevin_spin_ttm.h
+!src/fix_moment_scale_spin.cpp
+!src/fix_moment_scale_spin.h
+!src/fix_langevin_spin.cpp.patched
+!src/fix_langevin_spin.h.patched
+!src/fix_nve_spin.cpp.patched
+!src/fix_nve_spin.h.patched
+!src/fix_ttm.cpp.patched
+!src/fix_ttm.h.patched
+
+# --- analysis / simulation driver scripts (demag only) ---
+!analysis/
+analysis/*
+!analysis/ttm_spin_demag.py
+!analysis/gdfeco_*.py
+!analysis/gdfeco_*.csv
+!analysis/gdfeco_*.png
+!analysis/Fe_Mishin2006.eam.alloy
