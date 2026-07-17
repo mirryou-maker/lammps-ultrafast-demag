@@ -1,6 +1,6 @@
-﻿# Whitelist approach: only demagnetization-related sources, scripts, docs,
+# Whitelist approach: only demagnetization-related sources, scripts, docs,
 # and small result files are tracked. Everything else (raw run data, logs,
-# dumps, venvs, unrelated water/B-field research files) stays local.
+# dumps, venvs, unrelated research files) stays local.
 *
 
 # --- top level ---
@@ -25,11 +25,16 @@ src/*
 !src/fix_ttm.cpp.patched
 !src/fix_ttm.h.patched
 
-# --- analysis / simulation driver scripts (demag only) ---
+# --- paper figure sources: simulation drivers, analysis scripts, data ---
+!paper/
+paper/*
+!paper/*.py
+!paper/*.csv
+!paper/fig*.png
+!paper/Fe_Mishin2006.eam.alloy
+
+# --- legacy result figures kept for reference ---
 !analysis/
 analysis/*
-!analysis/ttm_spin_demag.py
-!analysis/gdfeco_*.py
-!analysis/gdfeco_*.csv
 !analysis/gdfeco_*.png
-!analysis/Fe_Mishin2006.eam.alloy
+!analysis/ttm_spin_demag_plot.png

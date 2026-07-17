@@ -36,7 +36,7 @@ branch, commit `91d4111`, version "30 Mar 2026"):
 - `fix_ttm.{cpp,h}.patched` — exposes the electron-temperature grid lookup
   needed by `fix langevin/spin/ttm`.
 
-### Simulation & analysis scripts (`analysis/`)
+### Simulation & analysis scripts (`paper/`)
 
 Python scripts that generate LAMMPS inputs, run them, and analyze/plot results:
 
@@ -154,7 +154,7 @@ If neither is set, the scripts exit with a clear error message.
 Run the validated bcc-Fe demagnetization demo (a few minutes on a laptop):
 
 ```bash
-cd analysis
+cd paper
 python ttm_spin_demag.py
 ```
 
