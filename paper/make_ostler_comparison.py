@@ -71,7 +71,7 @@ def main():
     ax.axhline(0, color="0.7", lw=0.8)
     ax.set_xlabel("time (ps)")
     ax.set_ylabel(r"$m_z / |m_z(0)|$")
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=6.4, loc="lower right")
     fig.tight_layout()
     fig.savefig(HERE / "fig5c_ostler_comparison.png", dpi=300)
     print("Saved fig5c_ostler_comparison.png")

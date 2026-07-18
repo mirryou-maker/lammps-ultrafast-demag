@@ -38,7 +38,8 @@ def wilson(k, n, z=1.96):
 
 
 # ---------------------------------------------------------------- mechanism 1
-def scale_and_run(script, produced, target, fscale=2.5, cscale=1.4):
+def scale_and_run(script, produced, target, fscale=2.5, cscale=1.4,
+                  extra_subs=()):
     src = (HERE / script).read_text(encoding="utf-8")
     if fscale != 1:
         src = re.sub(r"fontsize=(\d+(?:\.\d+)?)",
@@ -47,6 +48,8 @@ def scale_and_run(script, produced, target, fscale=2.5, cscale=1.4):
         src = re.sub(r"figsize=\((\d+(?:\.\d+)?),\s*(\d+(?:\.\d+)?)\)",
                      lambda m: f"figsize=({float(m.group(1)) * cscale:g}, "
                                f"{float(m.group(2)) * cscale:g})", src)
+    for pat, rep in extra_subs:
+        src = re.sub(pat, rep, src)
     tmp = HERE / f"_tmp_scaled_{script}"
     tmp.write_text(src, encoding="utf-8")
     try:
@@ -210,11 +213,36 @@ if __name__ == "__main__":
     scale_and_run("make_concept_figure.py",
                   "fig1_concept_flow.png", "fig1_concept_flow.png",
                   fscale=1, cscale=1)
-    scale_and_run("gdfeco_schematic_figure.py",
-                  "gdfeco_ttm_spin_schematic.png", "fig2_ttm_spin_schematic.png")
+    # fig2: rewritten clean schematic with natively fitted fonts
+    scale_and_run("make_fig2_schematic.py",
+                  "fig2_ttm_spin_schematic.png", "fig2_ttm_spin_schematic.png",
+                  fscale=1, cscale=1)
+    # fig3: moderate scaling; legend shrunk to ~80% and moved off the curves
     scale_and_run("gdfeco_radial_shape_figure.py",
                   "gdfeco_radial_shape_comparison.png",
-                  "fig3_radial_exchange_rederivation.png")
+                  "fig3_radial_exchange_rederivation.png",
+                  fscale=1.8, cscale=1.5,
+                  extra_subs=[(r'ax\.legend\(loc="upper right", fontsize=[\d.]+\)',
+                               'ax.legend(loc="lower left", fontsize=13)'),
+                              (r'ax\.set_title\("pair_style[^\n]*\n\s*"[^\n]*\)',
+                               'ax.set_title("Radial shape function: bcc-reused vs re-derived")')])
+    # fig5a: refit/replot from the archived replica logs, fonts x1.2
+    scale_and_run("gdfeco_timeconstant_fit.py",
+                  "gdfeco_timeconstants_plot.png",
+                  "fig5a_sublattice_timeconstants.png",
+                  fscale=1.2, cscale=1.15,
+                  extra_subs=[(r"RUN_DIR\.glob\(",
+                               r"Path(r'D:\\Claude-Code-R\\LAMMPS-Ultfafast-Demag\\analysis\\gdfeco').glob("),
+                              # drop the long suptitle (caption lives in the paper)
+                              (r'fig\.suptitle\("Sublattice[^\n]*\n\s*"[^\n]*\)',
+                               "pass"),
+                              # shorten both panel titles so they fit
+                              # (function repls: backslashes pass through verbatim)
+                              (r'axes\[0\]\.set_title\("[^"]*"\)',
+                               lambda m: 'axes[0].set_title("Example replica: exponential fit")'),
+                              (r'axes\[1\]\.set_title\(f"\$\\\\tau[^\n]*"\n\s*f"[^\n]*"\n\s*f"[^\n]*"\)',
+                               lambda m: 'axes[1].set_title(f"$\\\\tau_{{Gd}}/\\\\tau_{{Fe}}$'
+                                         ' = {ratio:.2f} (prediction {mu_ratio:.2f})")')])
     scale_and_run("make_ostler_comparison.py",
                   "fig5c_ostler_comparison.png", "fig5c_ostler_comparison.png")
     fig4()
