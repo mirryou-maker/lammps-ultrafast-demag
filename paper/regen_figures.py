@@ -24,8 +24,8 @@ HERE = Path(__file__).resolve().parent
 DT = 0.0002  # ps/step (production timestep)
 
 BIG = {
-    "font.size": 15, "axes.labelsize": 17, "axes.titlesize": 16,
-    "xtick.labelsize": 14, "ytick.labelsize": 14, "legend.fontsize": 13,
+    "font.size": 22, "axes.labelsize": 24, "axes.titlesize": 23,
+    "xtick.labelsize": 19, "ytick.labelsize": 19, "legend.fontsize": 19,
 }
 
 
@@ -38,13 +38,15 @@ def wilson(k, n, z=1.96):
 
 
 # ---------------------------------------------------------------- mechanism 1
-def scale_and_run(script, produced, target):
+def scale_and_run(script, produced, target, fscale=2.5, cscale=1.4):
     src = (HERE / script).read_text(encoding="utf-8")
-    src = re.sub(r"fontsize=(\d+(?:\.\d+)?)",
-                 lambda m: f"fontsize={float(m.group(1)) * 1.5:g}", src)
-    src = re.sub(r"figsize=\((\d+(?:\.\d+)?),\s*(\d+(?:\.\d+)?)\)",
-                 lambda m: f"figsize=({float(m.group(1)) * 1.3:g}, "
-                           f"{float(m.group(2)) * 1.3:g})", src)
+    if fscale != 1:
+        src = re.sub(r"fontsize=(\d+(?:\.\d+)?)",
+                     lambda m: f"fontsize={float(m.group(1)) * fscale:g}", src)
+    if cscale != 1:
+        src = re.sub(r"figsize=\((\d+(?:\.\d+)?),\s*(\d+(?:\.\d+)?)\)",
+                     lambda m: f"figsize=({float(m.group(1)) * cscale:g}, "
+                               f"{float(m.group(2)) * cscale:g})", src)
     tmp = HERE / f"_tmp_scaled_{script}"
     tmp.write_text(src, encoding="utf-8")
     try:
@@ -92,7 +94,7 @@ def phase_heatmap(csv_name, out_name, title):
     for i in range(len(tes)):
         for j in range(len(ds)):
             ax.text(j, i, f"{P[i, j]:.2f}\n±{CI[i, j]:.2f}", ha="center",
-                    va="center", fontsize=12.5,
+                    va="center", fontsize=16,
                     color="white" if P[i, j] < 0.6 else "black")
     ax.set_xticks(range(len(ds)), [f"{d:g}" for d in ds])
     ax.set_yticks(range(len(tes)), [f"{t:g}" for t in tes])
@@ -204,8 +206,10 @@ def figS3():
 
 if __name__ == "__main__":
     plt.rcParams.update(BIG)
+    # fig1 script has natively large fonts -- run unscaled
     scale_and_run("make_concept_figure.py",
-                  "fig1_concept_flow.png", "fig1_concept_flow.png")
+                  "fig1_concept_flow.png", "fig1_concept_flow.png",
+                  fscale=1, cscale=1)
     scale_and_run("gdfeco_schematic_figure.py",
                   "gdfeco_ttm_spin_schematic.png", "fig2_ttm_spin_schematic.png")
     scale_and_run("gdfeco_radial_shape_figure.py",
