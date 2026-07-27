@@ -31,6 +31,7 @@ paper/*
 !paper/*.py
 !paper/*.csv
 !paper/fig*.png
+!paper/phase1_*.png
 !paper/Fe_Mishin2006.eam.alloy
 
 # --- legacy result figures kept for reference ---
