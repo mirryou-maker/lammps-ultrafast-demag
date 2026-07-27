@@ -163,8 +163,11 @@ ALPHA_GD = 0.10
 FCC_BASIS = [(0.0, 0.0, 0.0), (0.5, 0.5, 0.0), (0.5, 0.0, 0.5), (0.0, 0.5, 0.5)]
 
 
-def build_data_file(path):
-    rng = random.Random(SEED)
+def build_data_file(path, seed=None):
+    """seed=None keeps the historical fixed alloy configuration (SEED);
+    pass a per-replica seed to randomize the Gd placement per run
+    (REVISION_PLAN_v2 Phase 0.3)."""
+    rng = random.Random(SEED if seed is None else seed)
     n_atoms = len(FCC_BASIS) * N_SIDE ** 3   # fcc: 4 atoms/cell
     sites = []
     for ix in range(N_SIDE):
@@ -215,6 +218,12 @@ COOLING_SCHEDULE_CONTROL = [(300.0, 5000)]   # no pulse: constant ambient Te
 # build_data_file()/run_case() to enable it in new scripts.
 MOMENT_CORRECTION = False
 MOMENT_CORRECTION_MU_REF = MOM_FE   # Fe left unscaled, Gd scaled by MOM_FE/MOM_GD
+# v2 (REVISION_PLAN_v2 Phase 0.1): FDT-consistent noise scaling. Adds
+# `mu_fdt mu_ref` to the langevin/spin/ttm fixes so the stochastic field is
+# pre-scaled by sqrt(mu_i/mu_ref); combined with moment/scale/spin this nets
+# noise ~ 1/sqrt(mu_i) while deterministic precession keeps 1/mu_i.
+# Only meaningful together with MOMENT_CORRECTION = True.
+MOMENT_FDT = False
 
 
 def make_input(data_path, schedule, label, seed_base=10000):
@@ -241,8 +250,8 @@ timestep {DT}
 
 # same alpha_t for both (STRATEGY.md 9.32); independent RNG streams per
 # replica via seed_base so repeated runs sample independent noise histories
-fix 4a fe langevin/spin/ttm {ALPHA_FE} {seed_base+1} 3
-fix 4b gd langevin/spin/ttm {ALPHA_GD} {seed_base+2} 3
+fix 4a fe langevin/spin/ttm {ALPHA_FE} {seed_base+1} 3{" mu_fdt " + str(MOMENT_CORRECTION_MU_REF) if MOMENT_FDT else ""}
+fix 4b gd langevin/spin/ttm {ALPHA_GD} {seed_base+2} 3{" mu_fdt " + str(MOMENT_CORRECTION_MU_REF) if MOMENT_FDT else ""}
 {"fix 5 all moment/scale/spin " + str(MOMENT_CORRECTION_MU_REF) if MOMENT_CORRECTION else ""}
 
 compute mag_fe fe spin

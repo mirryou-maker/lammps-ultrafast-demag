@@ -66,13 +66,32 @@ static char **make_base_args(char **arg)
 /* ---------------------------------------------------------------------- */
 
 FixLangevinSpinTTM::FixLangevinSpinTTM(LAMMPS *lmp, int narg, char **arg) :
-    FixLangevinSpin(lmp, 6, make_base_args(arg)), ttm_id(nullptr), fix_ttm(nullptr)
+    FixLangevinSpin(lmp, 6, make_base_args(arg)), ttm_id(nullptr), fix_ttm(nullptr),
+    mu_fdt_flag(0), mu_fdt_ref(1.0)
 {
-  if (narg != 6)
-    error->all(FLERR, "Illegal fix {} command: fix ID group-ID {} alpha_t seed ttm-fix-ID",
+  if (narg != 6 && narg != 8)
+    error->all(FLERR,
+               "Illegal fix {} command: fix ID group-ID {} alpha_t seed ttm-fix-ID "
+               "[mu_fdt mu_ref]",
                style, style);
   ttm_id = utils::strdup(arg[5]);
   temp_flag = 1;    // local-temperature term is always active for this fix
+
+  // optional: mu_fdt <mu_ref>
+  // Pre-scales the stochastic field of atom i by sqrt(mu_i/mu_ref) so that,
+  // AFTER `fix moment/scale/spin mu_ref` rescales the full accumulated
+  // torque by mu_ref/mu_i, the noise carries the fluctuation-dissipation-
+  // consistent net factor sqrt(mu_ref/mu_i) (i.e. amplitude ~ 1/sqrt(mu_i)),
+  // while the deterministic precession keeps the full 1/mu_i.
+  // (Ref: FDT for atomistic LLG, e.g. Evans et al., JPCM 26, 103202 (2014);
+  //  raised by G. dos Santos in lammps/lammps issue #5097.)
+  if (narg == 8) {
+    if (strcmp(arg[6], "mu_fdt") != 0)
+      error->all(FLERR, "Illegal fix {} keyword {}: expected mu_fdt", style, arg[6]);
+    mu_fdt_ref = utils::numeric(FLERR, arg[7], false, lmp);
+    if (mu_fdt_ref <= 0.0) error->all(FLERR, "fix {}: mu_fdt mu_ref must be > 0", style);
+    mu_fdt_flag = 1;
+  }
 }
 
 /* ---------------------------------------------------------------------- */
@@ -123,6 +142,11 @@ void FixLangevinSpinTTM::add_temperature_local(int i, double fmi[3])
 
   double D_local = (alpha_t * (1.0 + alpha_t * alpha_t) * kb * t_local) / (hbar * dts);
   double sigma_local = sqrt(2.0 * D_local);
+
+  // FDT-consistent per-atom moment scaling (see constructor comment):
+  // pre-scale by sqrt(mu_i/mu_ref); combined with moment/scale/spin's
+  // global mu_ref/mu_i this nets noise ~ 1/sqrt(mu_i).
+  if (mu_fdt_flag) sigma_local *= sqrt(atom->sp[i][3] / mu_fdt_ref);
 
   double rx = sigma_local * random->gaussian();
   double ry = sigma_local * random->gaussian();

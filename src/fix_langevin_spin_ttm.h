@@ -79,6 +79,13 @@ class FixLangevinSpinTTM : public FixLangevinSpin {
   char *ttm_id;
   class FixTTM *fix_ttm;
 
+  // optional FDT-consistent per-atom moment scaling of the noise
+  // (keyword `mu_fdt mu_ref`): pre-scale sigma_i by sqrt(mu_i/mu_ref) so
+  // that after fix moment/scale/spin's global mu_ref/mu_i the stochastic
+  // amplitude nets 1/sqrt(mu_i) while deterministic terms keep 1/mu_i
+  int mu_fdt_flag;
+  double mu_fdt_ref;
+
   void add_temperature_local(int, double[3]);
 };
 
