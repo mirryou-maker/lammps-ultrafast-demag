@@ -63,12 +63,12 @@ def main():
         if line.startswith("#"):
             continue
         p = line.split()
-        if len(p) == 2:
+        if len(p) == 3:  # section header: timestep nchunk totalcount
             if cur is not None:
                 frames.append(cur)
             times.append(int(p[0]) * 0.001)
             cur = []
-        elif len(p) >= 4 and cur is not None:
+        elif len(p) == 4 and cur is not None:
             cur.append((float(p[1]), float(p[3])))  # z-coord, vz
     if cur:
         frames.append(cur)
