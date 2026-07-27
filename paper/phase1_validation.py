@@ -73,7 +73,8 @@ set atom 1 spin 2.2 1.0 0.0 0.0
 pair_style spin/exchange 1.0
 pair_coeff * * exchange 1.0 0.0 0.4 1.0
 fix p all precession/spin zeeman {B} 0.0 0.0 1.0
-{damp}fix i all nve/spin lattice frozen
+fix i all nve/spin lattice frozen
+{damp}
 timestep 0.0002
 compute m all spin
 variable mx equal c_m[1]
@@ -86,7 +87,14 @@ run 40000
 
 
 def test_precession():
-    B = 10.0
+    """NOTE (LAMMPS convention): fix precession/spin zeeman multiplies the
+    torque by the atom's moment (E = -mu B s.n, omega = (1/hbar) dE/ds), so
+    the precession frequency is omega = gyro * mu * B -- mu-dependent, unlike
+    the physical Larmor frequency gyro*B of a g~2 moment. This is exactly the
+    per-atom-mu convention discussed in the paper: with fix moment/scale/spin
+    (mu_ref = mu) the 1/mu prefactor restores omega = gyro * mu_ref * B.
+    Here we validate against the LAMMPS-convention analytic value."""
+    B, MU = 10.0, 2.2
     out = run_lmp("prec_free", PREC_TMPL.format(B=B, damp=""))
     d = parse_thermo(out, 4)
     t = d[:, 0] * 0.0002
@@ -96,7 +104,7 @@ def test_precession():
     freqs = np.fft.rfftfreq(len(mx), dt) * 2 * math.pi
     amp = np.abs(np.fft.rfft(mx - mx.mean()))
     w_meas = freqs[np.argmax(amp[1:]) + 1]
-    w_ref = GYRO * B
+    w_ref = GYRO * MU * B
     # refine by zero-crossing count
     zc = np.where(np.diff(np.sign(mx)))[0]
     if len(zc) > 2:
@@ -111,9 +119,11 @@ def test_precession():
     d2 = parse_thermo(out, 4)
     t2 = d2[:, 0] * 0.0002
     mperp = np.hypot(d2[:, 1], d2[:, 2])
-    sel = (mperp > 0.05) & (mperp < 0.95)
+    # from theta(0)=90deg, m_perp(t) = sech(t/tau): fit the exponential TAIL
+    # (m_perp < 0.3, where sech -> 2 exp(-t/tau))
+    sel = (mperp > 0.02) & (mperp < 0.3)
     rate = -np.polyfit(t2[sel], np.log(mperp[sel]), 1)[0]
-    rate_ref = GYRO * B * alpha / (1 + alpha * alpha)
+    rate_ref = GYRO * MU * B * alpha / (1 + alpha * alpha)
     err2 = abs(rate - rate_ref) / rate_ref
     print(f"1.1 damping: envelope rate = {rate:.4f} /ps, analytic "
           f"{rate_ref:.4f} (rel err {err2:.2e})", flush=True)
@@ -147,8 +157,9 @@ set group all spin 2.2 0.0 0.0 1.0
 pair_style hybrid/overlay eam/alloy spin/exchange 3.4
 pair_coeff * * eam/alloy {eam} Fe
 pair_coeff * * spin/exchange exchange 3.4 0.02726 0.2171 1.841
-fix l all langevin/spin {T} 0.1 {seed}
+fix p all precession/spin zeeman 0.0 0.0 0.0 1.0
 fix i all nve/spin lattice frozen
+fix l all langevin/spin {T} 0.1 {seed}
 timestep 0.0002
 compute m all spin
 variable mn equal c_m[4]
