@@ -77,7 +77,7 @@ def one_run(stage, sname, alpha, te, dmult, nside, rep):
     rows = gfc.run_case(data_path, make_schedule(te, dmult), label, seed_base=seed)
     switched, mfe, mgd = gfc.classify_switching(rows)
     return dict(stage=stage, set=sname, alpha=f"{alpha:g}", peak_Te=f"{te:g}",
-                dmult=f"{dmult:g}", nside=str(nside), rep=str(rep),
+                dmult=f"{dmult:g}", nside=str(nside), rep=str(rep), seed=str(seed),
                 switched=int(switched), final_fe=f"{mfe:.4f}", final_gd=f"{mgd:.4f}")
 
 
