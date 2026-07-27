@@ -50,12 +50,13 @@ run 4000
 
 
 def main():
-    (RUN / "phonon.in").write_text(SCRIPT)
-    r = subprocess.run([str(gfc.LMP_EXE), "-in", "phonon.in"], cwd=str(RUN),
-                       capture_output=True, text=True)
-    (RUN / "phonon.log").write_text(r.stdout + "\n=== STDERR ===\n" + r.stderr)
-    if r.returncode != 0:
-        raise RuntimeError(r.stdout[-1500:])
+    if not (RUN / "phonon.profile").exists():
+        (RUN / "phonon.in").write_text(SCRIPT)
+        r = subprocess.run([str(gfc.LMP_EXE), "-in", "phonon.in"], cwd=str(RUN),
+                           capture_output=True, text=True)
+        (RUN / "phonon.log").write_text(r.stdout + "\n=== STDERR ===\n" + r.stderr)
+        if r.returncode != 0:
+            raise RuntimeError(r.stdout[-1500:])
 
     # parse fix ave/chunk profile: blocks of "timestep nchunk" then rows
     frames, times, cur = [], [], None
@@ -77,14 +78,13 @@ def main():
     V = np.array([[c[1] for c in fr] for fr in frames])  # (t, z)
     times = np.array(times[:len(V)])
 
-    # front position: outermost z where |vz| exceeds a threshold
-    thr = 0.05 * np.abs(V).max()
-    front = []
-    for i, row in enumerate(np.abs(V)):
-        idx = np.where(row > thr)[0]
-        front.append(zs[idx].max() if len(idx) else np.nan)
-    front = np.array(front)
-    sel = np.isfinite(front) & (times > 0.2) & (front < zs.max() - 15)
+    # main-pulse position: z of the |vz| maximum outside the heated zone
+    # (a max-z threshold detector instead latches onto the weak wave launched
+    #  by the free TOP surface at t=0 -- see phase1 log)
+    zmin = 40.0
+    mask = zs >= zmin
+    front = np.array([zs[mask][np.argmax(np.abs(row[mask]))] for row in V])
+    sel = (times > 0.4) & (front > zmin + 5) & (front < zs.max() - 20)
     speed = np.polyfit(times[sel], front[sel], 1)[0] if sel.sum() > 3 else float("nan")
     print(f"1.5 LA pulse front speed ~ {speed:.0f} A/ps "
           f"(Fe longitudinal sound ~{V_SOUND:.0f} A/ps)", flush=True)
