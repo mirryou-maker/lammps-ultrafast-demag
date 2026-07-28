@@ -66,6 +66,10 @@ def apply_set(name):
 
 def one_run(stage, sname, alpha, te, dmult, nside, rep):
     apply_set(sname)
+    # attribution control: stages ending in _v1 disable the FDT noise fix
+    # (isolates the effect of the 1/sqrt(mu) noise change)
+    if stage.endswith("_v1"):
+        gfc.MOMENT_FDT = False
     gfc.ALPHA_FE = gfc.ALPHA_GD = alpha
     gfc.N_SIDE = nside
     seed = (abs(hash((stage, sname, round(alpha, 3), te, dmult, nside, rep)))
@@ -89,16 +93,22 @@ def jobs_for(stage):
                     for rep in range(10):
                         yield (stage, sname, 0.05, te, d, 13, rep)
     elif stage == "tau":
-        for sname in SETS:
+        # per-set representative cell = best cell of the quick scan
+        for sname, te in [("O", 1400.0), ("R", 1100.0)]:
             for alpha in [0.01, 0.05, 0.10]:
                 for rep in range(20):
-                    yield (stage, sname, alpha, 1400.0, 2.0, 13, rep)
+                    yield (stage, sname, alpha, te, 2.25, 13, rep)
     elif stage == "full":
         for sname in SETS:
             for te in [800.0, 1100.0, 1400.0, 1700.0, 2000.0, 2300.0, 2600.0, 2900.0]:
                 for d in [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25]:
                     for rep in range(20):
                         yield (stage, sname, 0.05, te, d, 13, rep)
+    elif stage == "attrib_v1":
+        # FDT off (v1 noise), otherwise identical to the best quick cells
+        for sname, te in [("O", 1400.0), ("R", 1100.0)]:
+            for rep in range(10):
+                yield (stage, sname, 0.05, te, 2.25, 13, rep)
     elif stage == "conv":
         for sname in SETS:
             for nside in [5, 9, 13]:
