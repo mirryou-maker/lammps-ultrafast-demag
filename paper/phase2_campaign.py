@@ -74,10 +74,11 @@ def one_run(stage, sname, alpha, te, dmult, nside, rep):
     gfc.N_SIDE = nside
     seed = (abs(hash((stage, sname, round(alpha, 3), te, dmult, nside, rep)))
             % 10_000_000) + 10_000_000
-    # per-replica random alloy configuration (Phase 0.3)
-    data_path = gfc.RUN_DIR / f"p2_{sname}_ns{nside}_r{rep}.data"
-    gfc.build_data_file(data_path, seed=seed + 7)
+    # per-replica random alloy configuration (Phase 0.3); file name carries
+    # the full key so parallel workers never collide
     label = f"p2_{stage}_{sname}_a{alpha:g}_T{te:g}_d{dmult:g}_ns{nside}_r{rep}"
+    data_path = gfc.RUN_DIR / f"{label}.data"
+    gfc.build_data_file(data_path, seed=seed + 7)
     rows = gfc.run_case(data_path, make_schedule(te, dmult), label, seed_base=seed)
     switched, mfe, mgd = gfc.classify_switching(rows)
     return dict(stage=stage, set=sname, alpha=f"{alpha:g}", peak_Te=f"{te:g}",
@@ -121,10 +122,21 @@ def jobs_for(stage):
 def main():
     stage = sys.argv[1] if len(sys.argv) > 1 else "quick"
     gfc.RUN_DIR.mkdir(exist_ok=True)
-    done = load_ledger()
-    todo = [j for j in jobs_for(stage)
-            if (j[0], j[1], f"{j[2]:g}", f"{j[3]:g}", f"{j[4]:g}", str(j[5]),
-                str(j[6])) not in done]
+    # parallel workers: P2_WORKERS=N P2_WORKER=k (0-based) partitions jobs by
+    # index stride; each worker writes its own ledger shard to avoid append
+    # races (merge shards with: cat phase2_ledger_w*.csv >> phase2_ledger.csv)
+    import os
+    nw = int(os.environ.get("P2_WORKERS", "1"))
+    wk = int(os.environ.get("P2_WORKER", "0"))
+    global LEDGER
+    main_done = load_ledger()          # skip anything already in main ledger
+    if nw > 1:
+        LEDGER = HERE / f"phase2_ledger_w{wk}.csv"
+    done = main_done | load_ledger()
+    todo = [j for i, j in enumerate(jobs_for(stage))
+            if i % nw == wk
+            and (j[0], j[1], f"{j[2]:g}", f"{j[3]:g}", f"{j[4]:g}", str(j[5]),
+                 str(j[6])) not in done]
     print(f"stage={stage}: {len(todo)} runs to do (ledger has {len(done)})",
           flush=True)
     for k, job in enumerate(todo):
