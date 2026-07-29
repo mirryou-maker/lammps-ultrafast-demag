@@ -34,6 +34,12 @@ paper/*
 !paper/phase1_*.png
 !paper/Fe_Mishin2006.eam.alloy
 
+# v1 (pre-FDT-fix) figures and data, archived for reference
+!paper/v1_data/
+paper/v1_data/*
+!paper/v1_data/*.png
+!paper/v1_data/*.csv
+
 # --- legacy result figures kept for reference ---
 !analysis/
 analysis/*
