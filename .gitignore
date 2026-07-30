@@ -45,3 +45,4 @@ paper/v1_data/*
 analysis/*
 !analysis/gdfeco_*.png
 !analysis/ttm_spin_demag_plot.png
+paper/phase2_ledger_w*.csv
