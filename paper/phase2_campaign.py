@@ -11,7 +11,9 @@ Stages (CLI arg):
   conv   size scan N_side 5/9/13, n=20, both sets          (~120 runs)
   extd   literature alpha=0.01, extended cooling duration
          (d up to 8x) at each set's best full-scan Te,
-         n=20                                              (~320 runs)
+         n=20                                              (~400 runs)
+  extd_a05  same Te/d grid as extd but alpha=0.05 (contingency
+         if extd shows no switching recovery)               (~400 runs)
 
 Usage:  LMP_EXE=... python phase2_campaign.py quick
 Ledger columns: stage,set,alpha,peak_Te,dmult,nside,rep,seed,switched,
@@ -113,7 +115,8 @@ def jobs_for(stage):
         for sname, te in [("O", 1400.0), ("R", 1100.0)]:
             for rep in range(10):
                 yield (stage, sname, 0.05, te, 2.25, 13, rep)
-    elif stage == "extd":
+    elif stage in ("extd", "extd_a05"):
+        alpha = 0.01 if stage == "extd" else 0.05
         # REVISION_PLAN_v2 / PARAMSET_COMPARISON.md follow-up: at literature
         # alpha=0.01 the step-profile Te(t) shows zero switching up to
         # d=2.25 (the full-scan range). Test whether a longer cooling
@@ -125,7 +128,7 @@ def jobs_for(stage):
             for te in tes:
                 for d in [2.25, 3.0, 4.0, 6.0, 8.0]:
                     for rep in range(20):
-                        yield (stage, sname, 0.01, te, d, 13, rep)
+                        yield (stage, sname, alpha, te, d, 13, rep)
     elif stage == "conv":
         for sname in SETS:
             for nside in [5, 9, 13]:
