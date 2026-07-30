@@ -14,6 +14,9 @@ Stages (CLI arg):
          n=20                                              (~400 runs)
   extd_a05  same Te/d grid as extd but alpha=0.05 (contingency
          if extd shows no switching recovery)               (~400 runs)
+  extd_fine boundary refinement: d in {4.5,5,5.5,6.5,7,7.5}
+         (skips the already-computed 4/6/8 grid points),
+         same 4 (set,Te) combos as extd, alpha=0.01          (~480 runs)
 
 Usage:  LMP_EXE=... python phase2_campaign.py quick
 Ledger columns: stage,set,alpha,peak_Te,dmult,nside,rep,seed,switched,
@@ -129,6 +132,16 @@ def jobs_for(stage):
                 for d in [2.25, 3.0, 4.0, 6.0, 8.0]:
                     for rep in range(20):
                         yield (stage, sname, alpha, te, d, 13, rep)
+    elif stage == "extd_fine":
+        # boundary refinement between the extd grid points (4/6/8) where the
+        # sharp P=0 -> P~1 transition occurs; also covers the anomalous dip
+        # at set O, Te=1700K, d=8 (0.15 after rising to 0.65 at d=6)
+        reps_by_set = {"O": [1700.0, 1400.0], "R": [1100.0, 1400.0]}
+        for sname, tes in reps_by_set.items():
+            for te in tes:
+                for d in [4.5, 5.0, 5.5, 6.5, 7.0, 7.5]:
+                    for rep in range(20):
+                        yield (stage, sname, 0.01, te, d, 13, rep)
     elif stage == "conv":
         for sname in SETS:
             for nside in [5, 9, 13]:
