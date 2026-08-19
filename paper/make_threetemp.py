@@ -136,8 +136,6 @@ def main():
     ax.set_ylabel("temperature (K)", fontsize=16)
     ax.tick_params(labelsize=13)
     ax.legend(fontsize=13)
-    ax.set_title("bcc Fe, 3-temperature dynamics after a $T_e$ = 1500 K pulse",
-                 fontsize=15)
     fig.tight_layout()
     fig.savefig(HERE / "fig_threetemp.png", dpi=200)
     print("saved fig_threetemp.png")

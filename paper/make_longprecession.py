@@ -62,7 +62,11 @@ def main():
     (RUN / "longprec.in").write_text(SCRIPT)
     r = subprocess.run([str(gfc.LMP_EXE), "-in", "longprec.in"], cwd=str(RUN),
                        capture_output=True, text=True)
-    (RUN / "longprec.log").write_text(r.stdout[-200000:] + "\n=== STDERR ===\n" + r.stderr)
+    # NOTE: keep the FULL stdout in the log this time (not r.stdout[-200000:])
+    # -- a previous truncated version of this log cost us the ability to
+    # redo this fit later without rerunning LAMMPS. Also save the parsed
+    # (t, mx, my, mz) series to CSV so future figure edits never need a rerun.
+    (RUN / "longprec.log").write_text(r.stdout + "\n=== STDERR ===\n" + r.stderr)
     if r.returncode != 0:
         raise RuntimeError(r.stdout[-2000:])
 
@@ -78,6 +82,8 @@ def main():
             elif p and p[0] == "Loop":
                 on = False
     d = np.array(rows)
+    np.savetxt(HERE / "longprecession.csv", d, delimiter=",",
+               header="step,mx,my,mz", comments="")
     t = d[:, 0] * DT / 1000.0  # ns
     mx, my, mz = d[:, 1], d[:, 2], d[:, 3]
     mperp = np.hypot(mx, my)
