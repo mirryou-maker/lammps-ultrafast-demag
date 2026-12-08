@@ -1,0 +1,19 @@
+#!/bin/sh
+#PBS -N e3_scan
+#PBS -q workq
+#PBS -l select=1:ncpus=20
+#PBS -l walltime=48:00:00
+#PBS -j oe
+#PBS -r n
+# E3 absorbed-energy scan (paper/revision/e3/e3_campaign.py): 96 runs, ~3-4 h each
+# on Haswell -> ~5 rounds of 20. Resumable: resubmit and finished runs are skipped.
+# Needs the LAMMPS build with ttm/mod support in langevin/spin/ttm (build-rev).
+cd /scratch/cyyou68/ultrafast/rev2026/paper/revision/e3
+. /home/cyyou68/activate_sci.sh
+export LMP_EXE=/home/cyyou68/repos/lammps/build-rev/lmp PYTHONHASHSEED=0 OMP_NUM_THREADS=1
+N=20
+for k in $(seq 0 $((N-1))); do
+  python e3_campaign.py run --worker $k --nworkers $N > w$k.log 2>&1 &
+done
+wait
+python e3_campaign.py status
