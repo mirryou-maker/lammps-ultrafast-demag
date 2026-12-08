@@ -23,6 +23,8 @@ $map = @{
     "fix_nve_spin.h.patched"        = "src\SPIN\fix_nve_spin.h"
     "fix_ttm.cpp.patched"           = "src\EXTRA-FIX\fix_ttm.cpp"
     "fix_ttm.h.patched"             = "src\EXTRA-FIX\fix_ttm.h"
+    "fix_ttm_mod.cpp.patched"       = "src\EXTRA-FIX\fix_ttm_mod.cpp"
+    "fix_ttm_mod.h.patched"         = "src\EXTRA-FIX\fix_ttm_mod.h"
 }
 foreach ($k in $map.Keys) {
     $dst = Join-Path $LammpsRoot $map[$k]

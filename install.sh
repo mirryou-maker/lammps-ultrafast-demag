@@ -29,6 +29,8 @@ replace "$HERE/src/fix_nve_spin.cpp.patched"      "$LAMMPS_ROOT/src/SPIN/fix_nve
 replace "$HERE/src/fix_nve_spin.h.patched"        "$LAMMPS_ROOT/src/SPIN/fix_nve_spin.h"
 replace "$HERE/src/fix_ttm.cpp.patched"           "$LAMMPS_ROOT/src/EXTRA-FIX/fix_ttm.cpp"
 replace "$HERE/src/fix_ttm.h.patched"             "$LAMMPS_ROOT/src/EXTRA-FIX/fix_ttm.h"
+replace "$HERE/src/fix_ttm_mod.cpp.patched"       "$LAMMPS_ROOT/src/EXTRA-FIX/fix_ttm_mod.cpp"
+replace "$HERE/src/fix_ttm_mod.h.patched"         "$LAMMPS_ROOT/src/EXTRA-FIX/fix_ttm_mod.h"
 
 cat <<EOF
 

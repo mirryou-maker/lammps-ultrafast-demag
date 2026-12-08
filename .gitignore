@@ -24,6 +24,8 @@ src/*
 !src/fix_nve_spin.h.patched
 !src/fix_ttm.cpp.patched
 !src/fix_ttm.h.patched
+!src/fix_ttm_mod.cpp.patched
+!src/fix_ttm_mod.h.patched
 
 # --- paper figure sources: simulation drivers, analysis scripts, data ---
 !paper/
@@ -46,3 +48,13 @@ analysis/*
 !analysis/gdfeco_*.png
 !analysis/ttm_spin_demag_plot.png
 paper/phase2_ledger_w*.csv
+
+# --- JMMM major revision (2026-12): plan, literature check, E1/E2/E3/J-test drivers ---
+!paper/revision/
+!paper/revision/**/
+!paper/revision/**/*.md
+!paper/revision/**/*.py
+!paper/revision/**/*.pbs
+!paper/revision/**/*.sh
+!paper/revision/**/*.png
+!paper/revision/**/*.csv
