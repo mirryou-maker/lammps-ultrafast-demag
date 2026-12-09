@@ -1,0 +1,7 @@
+runs: slope=8, flat=8, t_end=15.00 ps
+slab : S_obs=max|Dbar|=0.0072 at t=0.55 ps (Dbar=+0.0072, pointwise SE=0.0030); perm p=0.2592 (12870 splits), null q95=0.0100 -> NOT DETECTED
+       slope min<|m|> mean=0.581 sd=0.003; final mean=0.777
+       flat  min<|m|> mean=0.574 sd=0.007; final mean=0.782
+front: S_obs=max|Dbar|=0.0230 at t=0.50 ps (Dbar=+0.0230, pointwise SE=0.0130); perm p=0.2934 (12870 splits), null q95=0.0354 -> NOT DETECTED
+       slope min<|m|> mean=0.298 sd=0.019; final mean=0.777
+       flat  min<|m|> mean=0.275 sd=0.031; final mean=0.782

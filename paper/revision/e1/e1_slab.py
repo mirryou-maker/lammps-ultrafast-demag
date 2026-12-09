@@ -158,6 +158,16 @@ def tetable(p):
     files = glob.glob(os.path.join(p.ttmdir, "te.out.*"))
     steps = sorted(int(re.search(r"te\.out\.(\d+)$", f).group(1)) for f in files)
     rows = []
+    # t = 0 row from the recording run's initial T_e (te_init.txt). fix ttm/mod
+    # writes its first outfile at step te_every, and langevin/spin/ttm holds the
+    # first table row for earlier times, so without this row the replay would
+    # apply the t = te_every*dt temperature from t = 0 (fixed 2026-12-08).
+    init = Path(p.ttmdir, "te_init.txt")
+    if init.exists() and (not steps or steps[0] > 0):
+        T0 = np.zeros(ngrid)
+        for ix, _, _, t in np.loadtxt(init, comments="#", ndmin=2):
+            T0[int(ix) - 1] = t
+        rows.append((0.0, T0))
     for s in steps:
         d = np.loadtxt(os.path.join(p.ttmdir, f"te.out.{s}"), comments="#", ndmin=2)
         T = np.zeros(ngrid)
@@ -166,8 +176,20 @@ def tetable(p):
             T[int(ix) - 1] += t
             n[int(ix) - 1] += 1
         rows.append((s * dt, T / np.maximum(n, 1)))
+    note = ""
+    if getattr(p, "uniform", False):
+        # E1 "uniform" arm (2026-12-08): replace T_e(x,t) inside the film by its
+        # depth average at each time, weighted by the overlap of each grid cell
+        # with the slab [0, nx*A] (= atom-count weight; C_e is constant, so this
+        # is also the energy-conserving average). Vacuum cells keep T_e = 0.
+        lx = int(meta["nx"]) * A
+        dx = (boxhi - boxlo) / ngrid
+        lo = boxlo + dx * np.arange(ngrid)
+        wgt = np.clip(np.minimum(lo + dx, lx) - np.maximum(lo, 0.0), 0.0, None)
+        rows = [(t, np.where(T > 0, np.sum(wgt * T) / np.sum(wgt), 0.0)) for t, T in rows]
+        note = " (depth-averaged, uniform in film)"
     with open(p.out, "w") as f:
-        f.write(f"# from {p.ttmdir}: {len(rows)} snapshots\n{ngrid} {boxlo} {boxhi}\n")
+        f.write(f"# from {p.ttmdir}{note}: {len(rows)} snapshots\n{ngrid} {boxlo} {boxhi}\n")
         for t, T in rows:
             f.write(f"{t:.6f} " + " ".join(f"{v:.6g}" for v in T) + "\n")
     print(p.out, len(rows))
@@ -206,6 +228,8 @@ if __name__ == "__main__":
     t = sub.add_parser("tetable")
     t.add_argument("--ttmdir", required=True)
     t.add_argument("--out", required=True)
+    t.add_argument("--uniform", action="store_true",
+                   help="depth-average T_e in the film at each time (E1 uniform arm)")
     p = ap.parse_args()
     if p.cmd == "make":
         # absorbed fluence (mJ/cm^2) -> I0 (eV/ps/A^2): 1 mJ/cm^2 = 10 J/m^2

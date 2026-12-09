@@ -1,0 +1,9 @@
+runs: slope=8, frozen=8, t_end=15.00 ps, window 0-15 ps, Dbar = slope - frozen
+slab : S_obs=max|Dbar|=0.0075 at t=12.75 ps (Dbar=-0.0075, pointwise SE=0.0025); perm p=0.2723 (12870 splits), null q95=0.0102 -> NOT DETECTED
+       SECONDARY demag depth: slope-frozen = -0.0001 (slope 0.256, frozen 0.256); perm p=0.9814 -> NOT DETECTED
+       slope min<|m|> mean=0.581 sd=0.003; final mean=0.777
+       frozen min<|m|> mean=0.582 sd=0.005; final mean=0.783
+front: S_obs=max|Dbar|=0.0135 at t=1.60 ps (Dbar=-0.0135, pointwise SE=0.0116); perm p=0.8272 (12870 splits), null q95=0.0332 -> NOT DETECTED
+       SECONDARY demag depth: slope-frozen = -0.0136 (slope 0.537, frozen 0.551); perm p=0.2337 -> NOT DETECTED
+       slope min<|m|> mean=0.298 sd=0.019; final mean=0.777
+       frozen min<|m|> mean=0.287 sd=0.022; final mean=0.783

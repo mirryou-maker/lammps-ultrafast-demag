@@ -1,0 +1,6 @@
+slope-flat slab  0-0.5ps raw: max|Dbar|=0.0090 at t=0.35 (Dbar=+0.0090) p=0.0519 q95=0.0091 | raw min slope 0.563@0.41ps flat 0.557@0.41ps
+slope-flat front 0-0.5ps raw: max|Dbar|=0.0382 at t=0.35 (Dbar=+0.0382) p=0.0449 q95=0.0377 | raw min slope 0.264@0.48ps flat 0.237@0.42ps
+slope-frozen slab  0-0.5ps raw: max|Dbar|=0.0067 at t=0.20 (Dbar=-0.0067) p=0.1136 q95=0.0075 | raw min slope 0.563@0.41ps frozen 0.564@0.41ps
+slope-frozen front 0-0.5ps raw: max|Dbar|=0.0225 at t=0.50 (Dbar=+0.0225) p=0.2345 q95=0.0311 | raw min slope 0.264@0.48ps frozen 0.246@0.46ps
+frozen-uniform slab  0-0.5ps raw: max|Dbar|=0.0293 at t=0.50 (Dbar=-0.0293) p=0.0002 q95=0.0173 | raw min frozen 0.564@0.41ps uniform 0.572@0.33ps
+frozen-uniform front 0-0.5ps raw: max|Dbar|=0.3446 at t=0.50 (Dbar=-0.3446) p=0.0002 q95=0.1767 | raw min frozen 0.246@0.46ps uniform 0.558@0.33ps

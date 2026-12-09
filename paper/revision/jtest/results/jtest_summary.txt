@@ -1,0 +1,20 @@
+J values: prod 0.017620 eV, radu 0.017695 eV
+
+== sw: switching probability (frozen lattice, set R, alpha 0.01, N=8788) ==
+peak_Te  dmult  n   P_prod [95% CI]          P_radu [95% CI]          both  prod-only  radu-only  neither  McNemar p
+   1100      5  40  0.600 [0.446,0.737]   0.625 [0.470,0.758]     15          9         10        6  1.000   seeds_paired=True
+   1400      5  40  0.325 [0.201,0.480]   0.475 [0.329,0.625]      8          5         11       16  0.210   seeds_paired=True
+   1400    5.5  40  0.750 [0.598,0.858]   0.875 [0.739,0.945]     28          2          7        3  0.180   seeds_paired=True
+pooled discordant pairs: prod-only 16, radu-only 28, exact McNemar p = 0.096
+
+== eq: equilibrium sublattice magnetization (alpha 0.1, avg over 10-15 ps) ==
+T_e    mFe_prod  mFe_radu  dFe       mGd_prod  mGd_radu  dGd
+  100    0.9256    0.9259  +0.0003    -0.8698   -0.8699  -0.0001
+  200    0.8305    0.8308  +0.0003    -0.7136   -0.7135  +0.0000
+  250    0.7607    0.7576  -0.0031    -0.6057   -0.6031  +0.0026
+  300    0.4892    0.4515  -0.0378    -0.3573   -0.3292  +0.0281
+  400    0.5407    0.5515  +0.0108    -0.3333   -0.3381  -0.0048
+  500   -0.1151    0.0435  +0.1586     0.0545   -0.0209  -0.0754
+  600    0.0042   -0.0008  -0.0049     0.0002    0.0035  +0.0033
+  700   -0.0030   -0.0029  +0.0001    -0.0043   -0.0023  +0.0020
+pooled paired dP (radu-prod) = +0.100, 95% CI [-0.007, +0.207]

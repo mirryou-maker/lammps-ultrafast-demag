@@ -1,0 +1,6 @@
+slope-flat slab  0.5-5 ps PAIRED: max|Dbar|=0.0072 at t=0.55 (Dbar=+0.0072) p=0.2734 null q95=0.0101
+slope-flat front 0.5-5 ps PAIRED: max|Dbar|=0.0230 at t=0.50 (Dbar=+0.0230) p=0.3438 null q95=0.0382
+slope-frozen slab  0.5-15 ps PAIRED: max|Dbar|=0.0075 at t=12.75 (Dbar=-0.0075) p=0.1953 null q95=0.0094
+slope-frozen front 0.5-15 ps PAIRED: max|Dbar|=0.0135 at t=1.60 (Dbar=-0.0135) p=0.7891 null q95=0.0347
+frozen-uniform slab  0.5-15 ps PAIRED: max|Dbar|=0.0404 at t=0.80 (Dbar=-0.0404) p=0.0078 null q95=0.0291
+frozen-uniform front 0.5-15 ps PAIRED: max|Dbar|=0.3204 at t=0.60 (Dbar=-0.3204) p=0.0078 null q95=0.2360

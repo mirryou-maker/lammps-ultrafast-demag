@@ -1,0 +1,9 @@
+runs: frozen=8, uniform=8, t_end=15.00 ps, window 0-15 ps, Dbar = frozen - uniform
+slab : S_obs=max|Dbar|=0.0404 at t=0.80 ps (Dbar=-0.0404, pointwise SE=0.0045); perm p=0.0002 (12870 splits), null q95=0.0222 -> DETECTED
+       SECONDARY demag depth: frozen-uniform = +0.0234 (frozen 0.256, uniform 0.232); perm p=0.0002 -> DETECTED
+       frozen min<|m|> mean=0.582 sd=0.005; final mean=0.783
+       uniform min<|m|> mean=0.605 sd=0.009; final mean=0.783
+front: S_obs=max|Dbar|=0.3204 at t=0.60 ps (Dbar=-0.3204, pointwise SE=0.0105); perm p=0.0002 (12870 splits), null q95=0.1649 -> DETECTED
+       SECONDARY demag depth: frozen-uniform = +0.3173 (frozen 0.551, uniform 0.233); perm p=0.0002 -> DETECTED
+       frozen min<|m|> mean=0.287 sd=0.022; final mean=0.783
+       uniform min<|m|> mean=0.602 sd=0.013; final mean=0.782
