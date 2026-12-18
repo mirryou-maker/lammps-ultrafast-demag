@@ -69,6 +69,7 @@ paper/figure/*
 !paper/figure/make_figS_e1.py
 !paper/figure/make_figS_e3.py
 !paper/figure/make_fig6_longtail.py
+!paper/figure/make_rebuttal_e123.py
 !paper/figure/fig6_phase_tend_vs_20ps_values.csv
 paper/revision/e2/results/runs/
 paper/revision/longtail/runs/
