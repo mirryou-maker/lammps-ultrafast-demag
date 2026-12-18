@@ -69,3 +69,4 @@ paper/figure/*
 !paper/figure/make_figS_e1.py
 !paper/figure/make_figS_e3.py
 paper/revision/e2/results/runs/
+paper/revision/longtail/runs/
