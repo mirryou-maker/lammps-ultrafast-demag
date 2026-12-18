@@ -80,6 +80,7 @@ def one(p):
     p2.apply_set("R")
     gfc.ALPHA_FE = gfc.ALPHA_GD = p.alpha_eq    # equilibration damping (header fixes)
     gfc.N_SIDE = p.nside
+    gfc.CUTOFF = getattr(p, "cutoff", 3.4)    # 3.0 for the corrected re-run (lt_scans.py E3c)
     if os.environ.get("PYTHONHASHSEED") != "0":
         raise SystemExit("set PYTHONHASHSEED=0")
     seed = (abs(hash(("e3", p.tset, p.e_abs, p.rep))) % 10_000_000) + 10_000_000
