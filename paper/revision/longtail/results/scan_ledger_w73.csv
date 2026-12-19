@@ -1,0 +1,4 @@
+campaign,arm,eta,param,scale,xgd,nside,bz,peak_Te,dmult,rep,seed,cutoff,t_total,sw_prod_tend,fe_tend,gd_tend,sw_prod_final,fe_final,gd_final,fe_last2,gd_last2,sw_sign_last2,fe_sign_stable,tl_final,coord30,coord34,wall_s
+B2,live,6,,1,0.25,13,0,1100,3,13,14477470,3,20,0,0.1963,-0.2803,1,-0.7207,0.5174,-0.7258,0.5291,1,1,300.878,11.99973,12.29910,10919
+C,frozen,,,1,0.3,13,0,1100,6,5,40300005,3.4,20,1,-0.6142,0.2195,1,-0.7228,0.5344,-0.7026,0.5162,1,1,0,,,5284
+S,frozen,,alpha,0.5,0.25,13,0,1100,6,17,91050017,3.4,20,0,-0.5560,0.1839,1,-0.6555,0.4475,-0.7024,0.4787,1,1,0,,,5263

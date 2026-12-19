@@ -1,0 +1,94 @@
+20-ps re-runs of the remaining studies: analysis against SCANS_PLAN_2026-12-18.md
+primary read-out = sign criterion at 20 ps; also production criterion at 20 ps (prod20) and at t_end (tend)
+rows: scan 760, E3c 96
+
+== S: damping / anisotropy at 1100 K, d = 6 (x1.0 = campaign A)
+  x1.0 (campaign A)      sign: 20/20 1.00 [0.84,1.00]  prod20: 19/20 0.95 [0.76,0.99]  tend: 20/20 1.00 [0.84,1.00]
+  alpha x0.5             sign: 20/20 1.00 [0.84,1.00]  prod20: 20/20 1.00 [0.84,1.00]  tend:  0/20 0.00 [0.00,0.16]  | Fisher vs x1.0 (sign) p=1.000  | original t_end ledger 0/16
+  alpha x0.75            sign: 20/20 1.00 [0.84,1.00]  prod20: 20/20 1.00 [0.84,1.00]  tend:  6/20 0.30 [0.15,0.52]  | Fisher vs x1.0 (sign) p=1.000  | original t_end ledger 8/14
+  alpha x1.5             sign: 20/20 1.00 [0.84,1.00]  prod20: 20/20 1.00 [0.84,1.00]  tend: 18/20 0.90 [0.70,0.97]  | Fisher vs x1.0 (sign) p=1.000  | original t_end ledger 14/14
+  (original t_end ledger alpha x1.0: 16/16)
+  K x0.5                 sign: 20/20 1.00 [0.84,1.00]  prod20: 20/20 1.00 [0.84,1.00]  tend: 20/20 1.00 [0.84,1.00]  | Fisher vs x1.0 (sign) p=1.000  | original t_end ledger 16/16
+  K x0.75                sign: 17/20 0.85 [0.64,0.95]  prod20: 17/20 0.85 [0.64,0.95]  tend: 20/20 1.00 [0.84,1.00]  | Fisher vs x1.0 (sign) p=0.231  | original t_end ledger 14/14
+  K x1.5                 sign: 20/20 1.00 [0.84,1.00]  prod20: 20/20 1.00 [0.84,1.00]  tend: 20/20 1.00 [0.84,1.00]  | Fisher vs x1.0 (sign) p=1.000  | original t_end ledger 14/14
+  (original t_end ledger K x1.0: 15/16)
+
+== C: composition at 1100 K, d = 6 (original seeds)
+  x=0.18                 sign: 20/20 1.00 [0.84,1.00]  prod20: 20/20 1.00 [0.84,1.00]  tend: 18/20 0.90 [0.70,0.97]  | original t_end ledger 16/20  | <|m_Fe|>=0.718 <|m_Gd|>=0.531 net(muB/atom)=+0.401
+  x=0.20                 sign: 20/20 1.00 [0.84,1.00]  prod20: 20/20 1.00 [0.84,1.00]  tend: 20/20 1.00 [0.84,1.00]  | original t_end ledger 20/20  | <|m_Fe|>=0.718 <|m_Gd|>=0.524 net(muB/atom)=+0.304
+  x=0.22                 sign: 20/20 1.00 [0.84,1.00]  prod20: 20/20 1.00 [0.84,1.00]  tend: 19/20 0.95 [0.76,0.99]  | original t_end ledger 20/20  | <|m_Fe|>=0.705 <|m_Gd|>=0.514 net(muB/atom)=+0.193
+  x=0.24                 sign: 20/20 1.00 [0.84,1.00]  prod20: 20/20 1.00 [0.84,1.00]  tend: 20/20 1.00 [0.84,1.00]  | original t_end ledger 20/20  | <|m_Fe|>=0.695 <|m_Gd|>=0.508 net(muB/atom)=+0.084
+  x=0.26                 sign: 20/20 1.00 [0.84,1.00]  prod20: 20/20 1.00 [0.84,1.00]  tend: 20/20 1.00 [0.84,1.00]  | original t_end ledger 20/20  | <|m_Fe|>=0.665 <|m_Gd|>=0.484 net(muB/atom)=-0.015
+  x=0.28                 sign: 20/20 1.00 [0.84,1.00]  prod20: 20/20 1.00 [0.84,1.00]  tend: 14/20 0.70 [0.48,0.85]  | original t_end ledger 15/20  | <|m_Fe|>=0.665 <|m_Gd|>=0.483 net(muB/atom)=-0.113
+  x=0.30                 sign: 18/20 0.90 [0.70,0.97]  prod20: 18/20 0.90 [0.70,0.97]  tend:  5/20 0.25 [0.11,0.47]  | original t_end ledger 4/20  | <|m_Fe|>=0.613 <|m_Gd|>=0.444 net(muB/atom)=-0.192
+  x=0.32                 sign: 10/20 0.50 [0.30,0.70]  prod20:  8/20 0.40 [0.22,0.61]  tend:  0/20 0.00 [0.00,0.16]  | original t_end ledger 0/20  | <|m_Fe|>=0.486 <|m_Gd|>=0.353 net(muB/atom)=-0.228
+  window P_sign>=0.5 at 20 ps: 0.18-0.32 (centre 0.250); t_end (these runs): 0.18-0.28; original ledger: 0.18-0.28
+  compensation (equal gyromagnetic ratios in the model, so magnetization = angular momentum): T=0: x=0.201; from last-2-ps sublattice |m_z| (~300 K, ~17 ps after cooling): x=0.257
+
+== Z: size at 1100 K, d = 3 (N_side 13 = campaign A)
+  N_side 13 (A)          sign: 15/20 0.75 [0.53,0.89]  prod20: 15/20 0.75 [0.53,0.89]  tend:  0/20 0.00 [0.00,0.16]
+  nside=16               sign: 17/20 0.85 [0.64,0.95]  prod20: 17/20 0.85 [0.64,0.95]  tend:  0/20 0.00 [0.00,0.16]  | Fisher vs base: sign p=0.695, tend p=1.000
+  nside=18               sign: 17/20 0.85 [0.64,0.95]  prod20: 17/20 0.85 [0.64,0.95]  tend:  0/20 0.00 [0.00,0.16]  | Fisher vs base: sign p=0.695, tend p=1.000
+
+== F: field at 1100 K, d = 3 (0 T = campaign A)
+  0 T (A)                sign: 15/20 0.75 [0.53,0.89]  prod20: 15/20 0.75 [0.53,0.89]  tend:  0/20 0.00 [0.00,0.16]
+  bz=0.5                 sign: 17/20 0.85 [0.64,0.95]  prod20: 17/20 0.85 [0.64,0.95]  tend:  0/20 0.00 [0.00,0.16]  | Fisher vs base: sign p=0.695, tend p=1.000
+  bz=10                  sign: 12/20 0.60 [0.39,0.78]  prod20: 12/20 0.60 [0.39,0.78]  tend:  0/20 0.00 [0.00,0.16]  | Fisher vs base: sign p=0.501, tend p=1.000
+
+== B2: E2 with cutoff 3.0 A at informative cells (paired by rep; live - frozen)
+  1100K d3 frozen        sign: 17/20 0.85 [0.64,0.95]  prod20: 17/20 0.85 [0.64,0.95]  tend:  0/20 0.00 [0.00,0.16]
+     eta=0               sign: 18/20 0.90 [0.70,0.97]  prod20: 18/20 0.90 [0.70,0.97]  tend:  0/20 0.00 [0.00,0.16]  | dP(sign)=+0.05 [-0.17,+0.27] p=1.000
+     eta=3               sign: 18/20 0.90 [0.70,0.97]  prod20: 18/20 0.90 [0.70,0.97]  tend:  0/20 0.00 [0.00,0.16]  | dP(sign)=+0.05 [-0.12,+0.22] p=1.000
+     eta=6               sign: 19/20 0.95 [0.76,0.99]  prod20: 19/20 0.95 [0.76,0.99]  tend:  0/20 0.00 [0.00,0.16]  | dP(sign)=+0.10 [-0.03,+0.23] p=0.500
+  2000K d8 frozen        sign: 17/20 0.85 [0.64,0.95]  prod20: 17/20 0.85 [0.64,0.95]  tend:  7/20 0.35 [0.18,0.57]
+     eta=0               sign: 13/20 0.65 [0.43,0.82]  prod20: 13/20 0.65 [0.43,0.82]  tend:  7/20 0.35 [0.18,0.57]  | dP(sign)=-0.20 [-0.42,+0.02] p=0.219
+     eta=3               sign: 14/20 0.70 [0.48,0.85]  prod20: 14/20 0.70 [0.48,0.85]  tend:  4/20 0.20 [0.08,0.42]  | dP(sign)=-0.15 [-0.40,+0.10] p=0.453
+     eta=6               sign: 14/20 0.70 [0.48,0.85]  prod20: 14/20 0.70 [0.48,0.85]  tend:  0/20 0.00 [0.00,0.16]  | dP(sign)=-0.15 [-0.40,+0.10] p=0.453
+  2300K d7 frozen        sign: 14/20 0.70 [0.48,0.85]  prod20: 14/20 0.70 [0.48,0.85]  tend:  4/20 0.20 [0.08,0.42]
+     eta=0               sign: 14/20 0.70 [0.48,0.85]  prod20: 14/20 0.70 [0.48,0.85]  tend:  1/20 0.05 [0.01,0.24]  | dP(sign)=+0.00 [-0.28,+0.28] p=1.000
+     eta=3               sign: 10/20 0.50 [0.30,0.70]  prod20: 10/20 0.50 [0.30,0.70]  tend:  1/20 0.05 [0.01,0.24]  | dP(sign)=-0.20 [-0.50,+0.10] p=0.344
+     eta=6               sign: 15/20 0.75 [0.53,0.89]  prod20: 14/20 0.70 [0.48,0.85]  tend:  1/20 0.05 [0.01,0.24]  | dP(sign)=+0.05 [-0.27,+0.37] p=1.000
+  2600K d7 frozen        sign: 10/20 0.50 [0.30,0.70]  prod20: 10/20 0.50 [0.30,0.70]  tend:  1/20 0.05 [0.01,0.24]
+     eta=0               sign: 10/20 0.50 [0.30,0.70]  prod20: 10/20 0.50 [0.30,0.70]  tend:  1/20 0.05 [0.01,0.24]  | dP(sign)=+0.00 [-0.34,+0.34] p=1.000
+     eta=3               sign: 16/20 0.80 [0.58,0.92]  prod20: 15/20 0.75 [0.53,0.89]  tend:  0/20 0.00 [0.00,0.16]  | dP(sign)=+0.30 [+0.06,+0.54] p=0.070
+     eta=6               sign: 12/20 0.60 [0.39,0.78]  prod20: 13/20 0.65 [0.43,0.82]  tend:  0/20 0.00 [0.00,0.16]  | dP(sign)=+0.10 [-0.17,+0.37] p=0.727
+  2900K d8 frozen        sign: 13/20 0.65 [0.43,0.82]  prod20: 12/20 0.60 [0.39,0.78]  tend:  1/20 0.05 [0.01,0.24]
+     eta=0               sign:  8/20 0.40 [0.22,0.61]  prod20:  9/20 0.45 [0.26,0.66]  tend:  1/20 0.05 [0.01,0.24]  | dP(sign)=-0.25 [-0.52,+0.02] p=0.180
+     eta=3               sign: 13/20 0.65 [0.43,0.82]  prod20: 12/20 0.60 [0.39,0.78]  tend:  1/20 0.05 [0.01,0.24]  | dP(sign)=+0.00 [-0.31,+0.31] p=1.000
+     eta=6               sign:  7/20 0.35 [0.18,0.57]  prod20:  8/20 0.40 [0.22,0.61]  tend:  0/20 0.00 [0.00,0.16]  | dP(sign)=-0.30 [-0.61,+0.01] p=0.146
+  pooled over the 5 cells (n = 100 pairs per eta):
+    sign   eta=0: dP=-0.080 [-0.203,+0.043]  b(frozen only)=24 c(live only)=16  McNemar p=0.268
+    sign   eta=3: dP=+0.000 [-0.121,+0.121]  b(frozen only)=19 c(live only)=19  McNemar p=1.000
+    sign   eta=6: dP=-0.040 [-0.164,+0.084]  b(frozen only)=22 c(live only)=18  McNemar p=0.636
+    prod20 eta=0: dP=-0.060 [-0.183,+0.063]  b(frozen only)=23 c(live only)=17  McNemar p=0.430
+    prod20 eta=3: dP=-0.010 [-0.129,+0.109]  b(frozen only)=19 c(live only)=18  McNemar p=1.000
+    prod20 eta=6: dP=-0.020 [-0.141,+0.101]  b(frozen only)=20 c(live only)=18  McNemar p=0.871
+    tend   eta=0: dP=-0.030 [-0.115,+0.055]  b(frozen only)=11 c(live only)=8  McNemar p=0.648
+    tend   eta=3: dP=-0.070 [-0.150,+0.010]  b(frozen only)=12 c(live only)=5  McNemar p=0.143
+    tend   eta=6: dP=-0.120 [-0.189,-0.051]  b(frozen only)=13 c(live only)=1  McNemar p=0.002
+
+== E3c: E3 with cutoff 3.0 A vs E3 at 3.4 A (same seeds, paired)
+  tset E_abs  | 3.0 A: P_sign            P_prod    same-sign runs | 3.4 A: P_sign  P_prod | paired dP_sign [CI] p | Te_pk
+  JA22 3e+08 |  1/8  0.12 [0.02,0.47]  1/8   0/8          | 0/8       0/8   | +0.12 [-0.10,+0.35] p=1.000 | 979
+  JA22 4e+08 |  7/8  0.88 [0.53,0.98]  6/8   7/8          | 8/8       5/8   | -0.12 [-0.35,+0.10] p=1.000 | 1128
+  JA22 5e+08 |  8/8  1.00 [0.68,1.00]  5/8   8/8          | 8/8       4/8   | +0.00 [+0.00,+0.00] p=1.000 | 1256
+  JA22 6e+08 |  8/8  1.00 [0.68,1.00]  2/8   8/8          | 8/8       4/8   | +0.00 [+0.00,+0.00] p=1.000 | 1374
+  JA22 7e+08 |  6/8  0.75 [0.41,0.93]  0/8   8/8          | 8/8       0/8   | -0.25 [-0.55,+0.05] p=0.500 | 1483
+  JA22 8e+08 |  4/8  0.50 [0.22,0.78]  0/8   8/8          | 4/8       0/8   | +0.00 [-0.35,+0.35] p=1.000 | 1584
+  VAMP 3e+08 |  7/8  0.88 [0.53,0.98]  7/8   6/8          | 6/8       6/8   | +0.12 [-0.29,+0.54] p=1.000 | 1600
+  VAMP 4e+08 |  7/8  0.88 [0.53,0.98]  6/8   8/8          | 8/8       8/8   | -0.12 [-0.35,+0.10] p=1.000 | 1847
+  VAMP 5e+08 |  7/8  0.88 [0.53,0.98]  6/8   7/8          | 8/8       7/8   | -0.12 [-0.35,+0.10] p=1.000 | 2064
+  VAMP 6e+08 |  8/8  1.00 [0.68,1.00]  2/8   8/8          | 7/8       3/8   | +0.12 [-0.10,+0.35] p=1.000 | 2263
+  VAMP 7e+08 |  4/8  0.50 [0.22,0.78]  0/8   8/8          | 7/8       0/8   | -0.38 [-0.86,+0.11] p=0.375 | 2449
+  VAMP 8e+08 |  4/8  0.50 [0.22,0.78]  0/8   6/8          | 2/8       0/8   | +0.25 [-0.21,+0.71] p=0.625 | 2622
+  same-sign interval in reversing runs (3.0 A, sign criterion): 69/71 = 0.97
+
+== VERDICTS (pre-stated rules)
+  S-alpha: P_sign(alpha x0.5) = 20/20 -> rule 'withdraw if >= 0.5' -> WITHDRAW collapse (read-out-time effect)
+  S-K: Fisher p vs x1.0 = 1.000, 0.231, 1.000 -> KEEP 'anisotropy-independent'
+  C-window: 20 ps 0.18-0.32 vs original t_end 0.18-0.28 (shift 0/2 grid steps) -> REWRITE composition statements
+  C-centre: window centre 0.250; compensation T=0 0.201, ~300 K 0.257 -> phrase 'centred on compensation' may be used (within +-0.02 of one)
+  Z: Fisher p (sign) = 0.695, 0.695 -> KEEP 'size-converged/insensitive'
+  F: Fisher p (sign) = 0.695, 0.501 -> KEEP 'field-converged/insensitive'
+  B2: rule NOT met -> report lattice effect as found (sign, size, cells)
+  E3c: JA22 P_sign(3e8)=0.12 (<=0.25?), P_sign(4e8)=0.88 (>=0.75?), same-sign 0.97 (>=0.75?) -> KEEP E3 conclusions
