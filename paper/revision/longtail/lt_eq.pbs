@@ -1,0 +1,20 @@
+#!/bin/sh
+#PBS -N eq__K0_
+#PBS -q workq
+#PBS -l select=1:ncpus=20
+#PBS -l walltime=__WT__
+#PBS -j oe
+#PBS -r n
+# EQ: main studies from a 300 K pre-equilibrated state (lt_eq.py), workers
+# __K0__..__K0__+19 of __NW__. Resumable: resubmit and finished runs are skipped
+# (results/eq_ledger_*). Placeholders are filled by submit_eq.sh.
+cd /scratch/cyyou68/ultrafast/rev2026/paper/revision/longtail
+. /home/cyyou68/activate_sci.sh
+export LMP_EXE=/home/cyyou68/repos/lammps/build-rev/lmp PYTHONHASHSEED=0 OMP_NUM_THREADS=1
+if [ "__TEST__" = "1" ]; then python lt_eq.py test > logs/eq_test.log 2>&1; exit; fi
+for i in $(seq 0 19); do
+  k=$((__K0__ + i))
+  python lt_eq.py run --worker $k --nworkers __NW__ > logs/eq_w$k.log 2>&1 &
+done
+wait
+python lt_eq.py status
