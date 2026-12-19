@@ -4,7 +4,8 @@ Inputs (CSV only):
   ../revision/e1/ens_results/e1_raw_means.csv     ensemble-mean <|m|>(t), 8 seeds per arm
   ../revision/e2/results/e2_merged.csv            E2, cutoff 3.4 A, production criterion at t_end
   ../revision/longtail/results/lt_merged.csv      campaign B, cutoff 3.0 A, sign criterion at 20 ps
-  ../revision/e3/results/e3_cells.csv             E3 cells, sign criterion
+  ../revision/longtail/results/scan_ledger_w*.csv campaign B2 (boundary cells, cutoff 3.0 A, 20 ps)
+  ../revision/e3/results/e3c_cells.csv            E3 repeated with cutoff 3.0 A, sign criterion
 Output: rebuttal_e123_summary.png (this folder)
 """
 import csv
@@ -75,10 +76,13 @@ def panel_e2(ax):
     e2 = list(csv.DictReader(open(REV / "e2" / "results" / "e2_merged.csv")))
     e2 = [r for r in e2 if r["bulk"] in ("", "100") and r["gp"] in ("", "20")]  # main grid only
     lt = [r for r in csv.DictReader(open(REV / "longtail" / "results" / "lt_merged.csv")) if r["campaign"] == "B"]
+    b2 = [r for f in sorted((REV / "longtail" / "results").glob("scan_ledger_w*.csv"))
+          for r in csv.DictReader(open(f)) if r["campaign"] == "B2"]
     etas = [0, 3, 6]
     x = np.arange(len(etas))
-    sets = [(e2, "switched", r"first version: cutoff 3.4 Å, judged at $t_\mathrm{end}$", "0.55", "s", -0.13),
-            (lt, "sw_sign_last2", "corrected: cutoff 3.0 Å, judged at 20 ps", "tab:green", "o", 0.13)]
+    sets = [(e2, "switched", r"3.4 Å, $t_\mathrm{end}$, 300 pairs", "0.55", "s", -0.2),
+            (lt, "sw_sign_last2", "3.0 Å, 20 ps, 300 pairs (mostly saturated)", "tab:green", "o", 0.0),
+            (b2, "sw_sign_last2", "3.0 Å, 20 ps, 100 pairs at boundary cells", "tab:blue", "D", 0.2)]
     for rows, key, lab, c, mk, off in sets:
         vals = [paired_dp(e2_pairs(rows, key, e)) for e in etas]
         for e, v in zip(etas, vals):
@@ -88,15 +92,17 @@ def panel_e2(ax):
     ax.axhline(0, color="0.3", lw=0.7)
     ax.set_xticks(x, [rf"$\eta={e}$" for e in etas])
     ax.set_xlim(-0.6, 2.6)
-    ax.set_ylim(-0.33, 0.10)
+    ax.set_ylim(-0.33, 0.22)
     ax.set_ylabel(r"$\Delta P = P_\mathrm{moving} - P_\mathrm{frozen}$")
     ax.set_title("(b) E2: GdFeCo, moving model lattice", loc="left")
     ax.legend(loc="lower center", frameon=False)
-    ax.text(0.02, 0.97, "300 paired runs per point", transform=ax.transAxes, va="top", fontsize=7, color="0.3")
+    ax.axhspan(-0.10, 0.10, color="0.92", zorder=0)
+    ax.text(0.02, 0.97, "grey band: ±0.10 (pre-stated adequacy margin)", transform=ax.transAxes, va="top",
+            fontsize=7, color="0.3")
 
 
 def panel_e3(ax):
-    rows = list(csv.DictReader(open(REV / "e3" / "results" / "e3_cells.csv")))
+    rows = list(csv.DictReader(open(REV / "e3" / "results" / "e3c_cells.csv")))
     lab = {"JA22": r"JA22 ($\gamma_e=600$)", "VAMP": r"VAMPIRE ($\gamma_e=222$)"}
     for ts, c, mk, off in [("JA22", "tab:purple", "o", -0.04), ("VAMP", "tab:orange", "s", 0.04)]:
         r = sorted([q for q in rows if q["tset"] == ts], key=lambda q: float(q["e_abs"]))
@@ -109,6 +115,7 @@ def panel_e3(ax):
     ax.text(5.08, 0.06, "estimate for\nexperiment", fontsize=7, color="0.35")
     ax.set_xlabel(r"absorbed energy ($10^8$ J m$^{-3}$)")
     ax.set_ylabel("switching probability (sign, 20 ps)")
+    ax.text(0.98, 0.97, "exchange cutoff 3.0 Å", transform=ax.transAxes, va="top", ha="right", fontsize=7, color="0.3")
     ax.set_ylim(-0.05, 1.08)
     ax.set_title("(c) E3: GdFeCo, self-consistent 2TM pulse", loc="left")
     ax.legend(loc="lower center", bbox_to_anchor=(0.62, 0.2), frameon=False, title="8 runs per point",

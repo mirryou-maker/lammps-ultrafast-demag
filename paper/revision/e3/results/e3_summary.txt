@@ -1,4 +1,4 @@
-E3: 2TM source-term pulse, live lattice (model Morse, eta=0), set R, alpha 0.01, N=8788, uniform heating, no heat sink; 8 reps/cell; t measured from pulse start, 20 ps pulse stage
+E3: exchange cutoff 3.4 A; 2TM source-term pulse, live lattice (model Morse, eta=0), set R, alpha 0.01, N=8788, uniform heating, no heat sink; 8 reps/cell; t measured from pulse start, 20 ps pulse stage
 tset  E_abs   P_prod [95% CI]        P_sign [95% CI]        Te_pk  Tl_end  |m|Fe_end |m|Gd_end  FM>0 runs  FM_ps(mean of FM runs)  t_Fe0(mean)
 JA22  3e+08  0/8 [0.00,0.32]   0/8 [0.00,0.32]     980    377   0.655     0.414     0/8        0.00                  nan
 JA22  4e+08  5/8 [0.31,0.86]   8/8 [0.68,1.00]    1126    400   0.606     0.354     5/8        0.13                  2.40

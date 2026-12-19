@@ -1,7 +1,8 @@
 """Fig. S10: E3, GdFeCo switching driven by a self-consistent 2TM source term.
 
-Reads only paper/revision/e3/results/ (e3_cells.csv, e3_runs.csv, runs/*/{magz.csv,
-te_t.csv, tl.txt}), produced by e3_analyze.py from the iREMB campaign ledgers.
+Main data: the repeat with the exchange cutoff at 3.0 A (e3c_cells.csv, written by
+`e3_analyze.py c30`; per-run series in paper/revision/longtail/runs_scans/E3c/).
+Panel (a) also shows the first version (cutoff 3.4 A, e3_cells.csv) as open grey markers.
 """
 import csv
 from pathlib import Path
@@ -12,6 +13,7 @@ import matplotlib.pyplot as plt   # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RES = HERE.parent / "revision" / "e3" / "results"
+RUNS = HERE.parent / "revision" / "longtail" / "runs_scans" / "E3c"
 STEP0, DT = 35000, 0.0002
 plt.rcParams.update({"font.size": 8, "axes.labelsize": 9, "axes.titlesize": 9,
                      "legend.fontsize": 7, "xtick.labelsize": 8, "ytick.labelsize": 8})
@@ -32,7 +34,7 @@ def cols(path):
 
 
 def label(ts, e, rep):
-    return RES / "runs" / f"e3_{ts}_E{e:g}_eta0_B100_r{rep}"
+    return RUNS / f"e3_{ts}_E{e:g}_eta0_B100_r{rep}"
 
 
 def mean_series(ts, e, fname, col):
@@ -47,7 +49,8 @@ def mean_series(ts, e, fname, col):
 
 
 def main():
-    cells = rows(RES / "e3_cells.csv")
+    cells = rows(RES / "e3c_cells.csv")
+    old = rows(RES / "e3_cells.csv")
     fig, ax = plt.subplots(1, 3, figsize=(7.5, 3.0), constrained_layout=True)
 
     a = ax[0]
@@ -61,6 +64,10 @@ def main():
             off = 0.06 if key == "P_prod" else 0.0
             a.errorbar([x + off for x in e], p, yerr=[lo, hi], color=COL[ts], ls=ls, marker=mk, ms=3.5,
                        capsize=2, lw=1, label=f"{ts}, {lab}")
+        o = [r for r in old if r["tset"] == ts]
+        a.plot([float(r["e_abs"]) / 1e8 - 0.06 for r in o], [float(r["P_sign"]) for r in o], ls="none",
+               marker="o" if ts == "JA22" else "D", mfc="none", mec="0.55", ms=3.5, mew=0.8,
+               label=f"{ts}, sign, cutoff 3.4 Å")
     a.set_xlabel(r"$E_\mathrm{abs}$ ($10^8$ J m$^{-3}$)")
     a.set_ylabel("switching probability")
     a.set_ylim(-0.05, 1.45)

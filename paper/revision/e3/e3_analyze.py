@@ -15,10 +15,15 @@ Per run:
   t_fe0   : first zero crossing of m_z,Fe
   mnorm_fe/gd_end : sublattice |m| (norm) averaged over the last 2 ps
 Writes results/e3_runs.csv, results/e3_cells.csv, results/e3_summary.txt.
+
+`python e3_analyze.py c30` analyses instead the repeat with the exchange cutoff at 3.0 A
+(campaign E3c of ../longtail/lt_scans.py, same seeds): ledgers ../longtail/results/e3c_ledger_w*.csv,
+runs ../longtail/runs_scans/E3c/<label>/, outputs results/e3c_runs.csv, e3c_cells.csv, e3c_summary.txt.
 """
 import csv
 import glob
 import math
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,6 +31,12 @@ RES = HERE / "results"
 STEP0, DT = 35000, 0.0002
 LAST = 2.0
 FM_EPS = 0.02
+C30 = len(sys.argv) > 1 and sys.argv[1] == "c30"
+LT = HERE.parent / "longtail"
+LEDGERS = str(LT / "results" / "e3c_ledger_w*.csv") if C30 else str(RES / "e3_ledger_w*.csv")
+RUNS = LT / "runs_scans" / "E3c" if C30 else RES / "runs"
+PRE = "e3c" if C30 else "e3"
+CUT = "3.0" if C30 else "3.4"
 
 
 def wilson(k, n, z=1.959964):
@@ -45,12 +56,12 @@ def read_cols(path, skip_hash=True):
     return out
 
 
-rows = [r for f in sorted(glob.glob(str(RES / "e3_ledger_w*.csv")))
+rows = [r for f in sorted(glob.glob(LEDGERS))
         for r in csv.DictReader(open(f, newline=""))]
 runs = []
 for r in rows:
     label = f"e3_{r['tset']}_E{float(r['e_abs']):g}_eta{float(r['eta']):g}_B{r['bulk']}_r{r['rep']}"
-    d = RES / "runs" / label
+    d = RUNS / label
     mz = [(int(s), fe, gd) for s, fe, gd in read_cols(d / "magz.csv")]
     t = [(s - STEP0) * DT for s, _, _ in mz]
     tend = t[-1]
@@ -78,13 +89,13 @@ for r in rows:
                      tl_final=float(r["tl_final"])))
 
 runs.sort(key=lambda x: (x["tset"], x["e_abs"], x["rep"]))
-with open(RES / "e3_runs.csv", "w", newline="") as fh:
+with open(RES / f"{PRE}_runs.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(runs[0].keys()))
     w.writeheader()
     w.writerows(runs)
 
 cells = []
-out = ["E3: 2TM source-term pulse, live lattice (model Morse, eta=0), set R, alpha 0.01, N=8788, "
+out = [f"{PRE.upper()}: exchange cutoff {CUT} A; 2TM source-term pulse, live lattice (model Morse, eta=0), set R, alpha 0.01, N=8788, "
        "uniform heating, no heat sink; 8 reps/cell; t measured from pulse start, 20 ps pulse stage",
        "tset  E_abs   P_prod [95% CI]        P_sign [95% CI]        Te_pk  Tl_end  "
        "|m|Fe_end |m|Gd_end  FM>0 runs  FM_ps(mean of FM runs)  t_Fe0(mean)"]
@@ -108,10 +119,10 @@ for key in sorted({(x["tset"], x["e_abs"]) for x in runs}):
                f"{ks}/{n} [{c['P_sign_lo']:.2f},{c['P_sign_hi']:.2f}]   {c['te_peak']:5.0f}  {c['tl_final']:5.0f}   "
                f"{c['mnorm_fe_end']:.3f}     {c['mnorm_gd_end']:.3f}     {len(fmr)}/{n}        "
                f"{c['fm_ps_mean']:.2f}                  {c['t_fe0_mean']:.2f}")
-with open(RES / "e3_cells.csv", "w", newline="") as fh:
+with open(RES / f"{PRE}_cells.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(cells[0].keys()))
     w.writeheader()
     w.writerows(cells)
 txt = "\n".join(out)
 print(txt)
-(RES / "e3_summary.txt").write_text(txt + "\n", encoding="utf-8")
+(RES / f"{PRE}_summary.txt").write_text(txt + "\n", encoding="utf-8")
