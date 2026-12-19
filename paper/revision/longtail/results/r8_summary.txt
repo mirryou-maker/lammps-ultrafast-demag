@@ -1,0 +1,19 @@
+R8: pre-equilibrated start (eq) vs T=0 start (campaign A), frozen lattice, set R
+runs found: eq 100 / 100
+ T_e0   d   n  crit   P_A [95% CI]           P_eq [95% CI]              dP  A-only eq-only  McNemar p   side change
+  800   5  20  sign   0.20 [0.08,0.42]       0.55 [0.34,0.74]       +0.35       3      10      0.092   YES
+  800   5  20  tend   0.00 [0.00,0.16]       0.30 [0.15,0.52]       +0.30       0       6      0.031   no
+  800   6  20  sign   0.80 [0.58,0.92]       0.95 [0.76,0.99]       +0.15       1       4      0.375   no
+  800   6  20  tend   0.50 [0.30,0.70]       0.75 [0.53,0.89]       +0.25       3       8      0.227   no
+ 1100   3  20  sign   0.75 [0.53,0.89]       1.00 [0.84,1.00]       +0.25       0       5      0.062   no
+ 1100   3  20  tend   0.00 [0.00,0.16]       0.00 [0.00,0.16]       +0.00       0       0      1.000   no
+ 1100   6  20  sign   1.00 [0.84,1.00]       0.85 [0.64,0.95]       -0.15       3       0      0.250   no
+ 1100   6  20  tend   1.00 [0.84,1.00]       0.55 [0.34,0.74]       -0.45       9       0      0.004   no
+ 2600   7  20  sign   0.50 [0.30,0.70]       0.60 [0.39,0.78]       +0.10       4       6      0.754   no
+ 2600   7  20  tend   0.05 [0.01,0.24]       0.10 [0.03,0.30]       +0.05       1       2      1.000   no
+
+mean m_z at the pulse start (eq arm, n=100): Fe +0.676, Gd -0.498 (campaign A starts at +1/-1)
+pooled sign: n=100 pairs, dP(eq-A) = +0.140 [+0.030, +0.250] (bootstrap 95%), A-only 11, eq-only 25, exact McNemar p = 0.0288
+pooled tend: n=100 pairs, dP(eq-A) = +0.030 [-0.070, +0.140] (bootstrap 95%), A-only 13, eq-only 16, exact McNemar p = 0.7111
+
+VERDICT (primary, sign at 20 ps): RULE 2 (effect): pooled interval excludes 0; a boundary cell changes side of P=0.5

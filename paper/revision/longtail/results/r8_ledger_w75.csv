@@ -1,0 +1,2 @@
+campaign,arm,peak_Te,dmult,rep,seed,cutoff,t_total,t_eq,t_settle,fe_start,gd_start,sw_prod_tend,fe_tend,gd_tend,sw_prod_final,fe_final,gd_final,fe_last2,gd_last2,sw_sign_last2,fe_sign_stable,wall_s
+R8,eq,800,5,15,17612518,3.4,20,5,2,0.6757,-0.4830,1,-0.4105,0.2608,1,-0.7436,0.5474,-0.6834,0.4952,1,1,7144
