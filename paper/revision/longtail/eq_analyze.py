@@ -16,6 +16,7 @@ import math
 import random
 from collections import defaultdict
 from pathlib import Path
+MOM_FE, MOM_GD = 1.92, 7.63          # set R moments (muB), as in scans_analyze.py
 
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parents[1]
@@ -279,7 +280,7 @@ L.append(f"   RULE S: points differing from x1.0 (Fisher p <= 0.05): {s_fail or 
 L.append("")
 
 L.append("== C: composition at 1100 K d=6 (x=0.25 is not on the grid; PD 1100/6 is x=0.25)")
-win = []
+win, comp = [], []
 for x in XS:
     rows = sel(EQ, campaign="C", xgd=f"{x:g}")
     k, n = cnt(rows, "sw_sign_last2")
@@ -288,6 +289,9 @@ for x in XS:
     m = [(float(r["fe_start"]), float(r["gd_start"])) for r in rows]
     ms = f" m_start Fe {sum(a for a,_ in m)/len(m):+.3f} Gd {sum(b for _,b in m)/len(m):+.3f}" if m else ""
     L.append(line(f"x={x:.2f}", rows) + f" | T0-start sign {fp(k0, n0)}" + ms)
+    if m:   # net moment at the pulse start (300 K), same formula as scans_analyze.py
+        comp.append((x, (1 - x) * MOM_FE * sum(abs(a) for a, _ in m) / len(m)
+                     - x * MOM_GD * sum(abs(b) for _, b in m) / len(m)))
     if n and k / n >= 0.5:
         win.append(x)
     if n:
@@ -295,6 +299,10 @@ for x in XS:
         cells_out.append(dict(study="C", criterion="sign", peak_Te="1100", d="6", x=f"{x:g}", n=n, k=k,
                               P=f"{k/n:.3f}", lo=f"{lo:.3f}", hi=f"{hi:.3f}"))
 L.append(f"   window (P_sign >= 0.5): {min(win):g}-{max(win):g}" if win else "   window: none")
+xc = next((xa + na * (xb - xa) / (na - nb) for (xa, na), (xb, nb) in zip(comp, comp[1:]) if na > 0 >= nb), None)
+L.append("   compensation from pulse-start |m_z| (300 K): "
+         + (f"x = {xc:.3f}" if xc is not None else "no sign change of net moment in the grid")
+         + f"; T=0: x = {MOM_FE / (MOM_FE + MOM_GD):.3f}")
 L.append("   (T0-start window from scans_summary.txt: compare; rewrite if an end moves by more than one grid step)")
 L.append("")
 
