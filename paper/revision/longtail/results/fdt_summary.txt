@@ -1,0 +1,20 @@
+FDT equilibrium test (CTRL_PLAN_2026-12-21 part b). Means over seeds, +- 95% t-interval.
+T_est: Python spin-temperature estimator (unscaled precession frequency); T_lmp: LAMMPS compute spin
+(uses the stored, moment-scaled fm; shown for reference only).
+
+arm        T  n            |m_Fe|           |m_Gd|         T_est Fe        T_est Gd  T_lmp Fe T_lmp Gd
+REF      150  4  0.8920+-0.0004  0.8031+-0.0011    150.0+-  0.8   150.6+-  1.5     150.1    149.9
+REF      300  4  0.7455+-0.0011  0.5507+-0.0027    301.1+-  2.1   299.7+-  3.3     300.0    299.5
+REF      450  4  0.4674+-0.0058  0.2559+-0.0036    450.4+-  2.9   451.2+-  2.5     450.1    449.3
+PROD     150  4  0.8918+-0.0005  0.8037+-0.0021    150.4+-  1.1   149.0+-  2.2     150.2    149.4
+PROD     300  4  0.7452+-0.0011  0.5492+-0.0042    300.3+-  0.7   300.0+-  4.5     299.9    300.5
+PROD     450  4  0.4701+-0.0071  0.2575+-0.0070    449.3+-  3.7   451.0+-  4.4     449.8    450.0
+NOFDT    150  4  0.9011+-0.0003  0.9467+-0.0002    150.3+-  1.6    43.3+-  0.4     149.9     43.2
+NOFDT    300  4  0.7805+-0.0009  0.8778+-0.0024    300.1+-  2.3    87.9+-  1.0     299.5     88.0
+NOFDT    450  4  0.6122+-0.0013  0.7740+-0.0037    448.6+-  2.8   136.9+-  1.2     449.1    137.0
+
+Rules: B1 REF T_est within 5% of T_bath (both sublattices); B2 PROD |m| = REF within combined
+intervals and PROD T_est within 5%; NOFDT prediction T_Gd ~ 0.25 T_bath.
+T=150: B1 pass; PROD: |m| = REF yes ([np.True_, np.True_]), T within 5% yes, T_Gd/T_bath = 0.993; NOFDT: |m| = REF no ([np.False_, np.False_]), T within 5% no, T_Gd/T_bath = 0.289
+T=300: B1 pass; PROD: |m| = REF yes ([np.True_, np.True_]), T within 5% yes, T_Gd/T_bath = 1.000; NOFDT: |m| = REF no ([np.False_, np.False_]), T within 5% no, T_Gd/T_bath = 0.293
+T=450: B1 pass; PROD: |m| = REF yes ([np.True_, np.True_]), T within 5% yes, T_Gd/T_bath = 1.002; NOFDT: |m| = REF no ([np.False_, np.False_]), T within 5% no, T_Gd/T_bath = 0.304

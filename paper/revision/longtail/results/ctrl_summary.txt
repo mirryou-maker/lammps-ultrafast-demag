@@ -1,0 +1,99 @@
+CTRL: pulse-free baseline (N) and reversed field (Fm); rules of CTRL_PLAN_2026-12-21.md
+
+== A1: pulse-free sign-criterion rate p0 at 20 ps (Wilson 95%)
+N_side 13  B    +0 T : sign 0/40 = 0.000 [0.000, 0.088] | prod20 0/40 = 0.000 [0.000, 0.088]
+N_side 16  B    +0 T : sign 0/20 = 0.000 [0.000, 0.161] | prod20 0/20 = 0.000 [0.000, 0.161]
+N_side 18  B    +0 T : sign 0/20 = 0.000 [0.000, 0.161] | prod20 0/20 = 0.000 [0.000, 0.161]
+N_side 13  B  +0.5 T : sign 0/20 = 0.000 [0.000, 0.161] | prod20 0/20 = 0.000 [0.000, 0.161]
+N_side 13  B   +10 T : sign 2/20 = 0.100 [0.028, 0.301] | prod20 2/20 = 0.100 [0.028, 0.301]
+N_side 13  B  -0.5 T : sign 0/20 = 0.000 [0.000, 0.161] | prod20 0/20 = 0.000 [0.000, 0.161]
+N_side 13  B   -10 T : sign 2/20 = 0.100 [0.028, 0.301] | prod20 2/20 = 0.100 [0.028, 0.301]
+N13 interval [0.000, 0.088]; falsification threshold: lower bound >= 0.10 -> not triggered
+p0 = 0/40: the text states background < 0.09 (upper Wilson bound).
+EQ cells (sign) whose Wilson interval overlaps the N13 interval: 7
+   PD  Te0   800 d  1 x     - : 2/20 [0.028, 0.301]
+   PD  Te0   800 d  2 x     - : 1/20 [0.009, 0.236]
+   PD  Te0   800 d  3 x     - : 3/20 [0.052, 0.360]
+   PD  Te0   800 d  4 x     - : 3/20 [0.052, 0.360]
+   PD  Te0  1100 d  1 x     - : 1/20 [0.009, 0.236]
+   PD  Te0  1100 d  2 x     - : 4/20 [0.081, 0.416]
+   PD  Te0  1400 d  1 x     - : 2/20 [0.028, 0.301]
+
+== A2: pulse-free t_end-criterion rate at 0.8 d ps (from m_z(t)), N_side 13, B = 0, n = 40
+d = 1: background 0/40 = 0.000 [0.000, 0.088]   (EQ PD 800 K, d=1: 0/20 = 0.00)
+d = 2: background 0/40 = 0.000 [0.000, 0.088]   (EQ PD 800 K, d=2: 0/20 = 0.00)
+d = 3: background 0/40 = 0.000 [0.000, 0.088]   (EQ PD 800 K, d=3: 1/20 = 0.05)
+d = 4: background 0/40 = 0.000 [0.000, 0.088]   (EQ PD 800 K, d=4: 0/20 = 0.00)
+d = 5: background 0/40 = 0.000 [0.000, 0.088]   (EQ PD 800 K, d=5: 6/20 = 0.30)
+d = 6: background 0/40 = 0.000 [0.000, 0.088]   (EQ PD 800 K, d=6: 15/20 = 0.75)
+d = 7: background 0/40 = 0.000 [0.000, 0.088]   (EQ PD 800 K, d=7: 18/20 = 0.90)
+d = 8: background 0/40 = 0.000 [0.000, 0.088]   (EQ PD 800 K, d=8: 19/20 = 0.95)
+(d = 5 reproduces the ledger column sw_prod_tend.)
+
+== A3: size dependence of the background and pulse-start spread of m_Fe
+Fisher N13 (0/40) vs N18 (0/20): p = 1.000 -> background size-independent within resolution
+N_side 13: m_Fe(start) mean +0.677 sd 0.067 min +0.475 n(|m_Fe|<0.3) = 0/40
+N_side 16: m_Fe(start) mean +0.688 sd 0.043 min +0.557 n(|m_Fe|<0.3) = 0/20
+N_side 18: m_Fe(start) mean +0.717 sd 0.020 min +0.663 n(|m_Fe|<0.3) = 0/20
+
+== A4: field-on pulse-free backgrounds vs zero field (N_side 13, sign criterion)
+B  +0.5 T: 0/20 = 0.000 [0.000, 0.161]; Fisher vs B = 0: p = 1.000
+B   +10 T: 2/20 = 0.100 [0.028, 0.301]; Fisher vs B = 0: p = 0.107
+B  -0.5 T: 0/20 = 0.000 [0.000, 0.161]; Fisher vs B = 0: p = 1.000
+B   -10 T: 2/20 = 0.100 [0.028, 0.301]; Fisher vs B = 0: p = 0.107
+
+== A5: EQ re-tabulated excluding runs with |m_Fe(start)| < 0.3 (sign criterion)
+runs excluded: 13 of 1640
+F/10                   sw_sign_last2 all 0.600 (n=20) -> kept 0.632 (n=19)
+F/10                   sw_prod_tend  all 0.400 (n=20) -> kept 0.421 (n=19)
+PD/1100/6              sw_sign_last2 all 0.850 (n=20) -> kept 0.895 (n=19)
+PD/1100/6              sw_prod_tend  all 0.550 (n=20) -> kept 0.579 (n=19)
+PD/2000/2              sw_sign_last2 all 1.000 (n=20) -> kept 1.000 (n=18)
+PD/2000/2              sw_prod_tend  all 0.000 (n=20) -> kept 0.000 (n=18)
+PD/2300/1              sw_sign_last2 all 1.000 (n=20) -> kept 1.000 (n=19)
+PD/2300/1              sw_prod_tend  all 0.000 (n=20) -> kept 0.000 (n=19)
+PD/2600/6              sw_sign_last2 all 0.650 (n=20) -> kept 0.632 (n=19)
+PD/2600/6              sw_prod_tend  all 0.050 (n=20) -> kept 0.053 (n=19)
+PD/2900/1              sw_sign_last2 all 1.000 (n=20) -> kept 1.000 (n=19)
+PD/2900/1              sw_prod_tend  all 0.000 (n=20) -> kept 0.000 (n=19)
+PD/2900/4              sw_sign_last2 all 0.950 (n=20) -> kept 0.947 (n=19)
+PD/2900/4              sw_prod_tend  all 0.000 (n=20) -> kept 0.000 (n=19)
+PD/800/1               sw_sign_last2 all 0.100 (n=20) -> kept 0.053 (n=19)
+PD/800/1               sw_prod_tend  all 0.000 (n=20) -> kept 0.000 (n=19)
+PD/800/7               sw_sign_last2 all 0.850 (n=20) -> kept 0.842 (n=19)
+PD/800/7               sw_prod_tend  all 0.900 (n=20) -> kept 0.895 (n=19)
+PD/800/8               sw_sign_last2 all 0.950 (n=20) -> kept 0.947 (n=19)
+PD/800/8               sw_prod_tend  all 0.950 (n=20) -> kept 0.947 (n=19)
+S/K/0.75               sw_sign_last2 all 0.850 (n=20) -> kept 0.895 (n=19)
+S/K/0.75               sw_prod_tend  all 0.550 (n=20) -> kept 0.579 (n=19)
+S/alpha/1.5            sw_sign_last2 all 0.900 (n=20) -> kept 0.947 (n=19)
+S/alpha/1.5            sw_prod_tend  all 0.500 (n=20) -> kept 0.526 (n=19)
+cells flagged (|dP| > 0.05): 0
+
+== C1: field direction at 800 K, d = 5 (sign criterion and t_end)
+B = 0 (EQ PD): sign 11/20 = 0.550 [0.342, 0.742] | t_end 6/20 = 0.300 [0.145, 0.519]
+ 0.5 T +z: sign 18/20 = 0.900 [0.699, 0.972] Fisher vs B=0 p = 0.031 | t_end 7/20 = 0.350 [0.181, 0.567] Fisher vs B=0 p = 1.000
+ 0.5 T -z: sign 9/20 = 0.450 [0.258, 0.658] Fisher vs B=0 p = 0.752 | t_end 4/20 = 0.200 [0.081, 0.416] Fisher vs B=0 p = 0.716
+ 0.5 T: +z vs -z Fisher p = 0.006
+      +z: pulse cell 18/20 vs own pulse-free background 0/20 (A4)
+      -z: pulse cell 9/20 vs own pulse-free background 0/20 (A4)
+  10 T +z: sign 12/20 = 0.600 [0.387, 0.781] Fisher vs B=0 p = 1.000 | t_end 8/20 = 0.400 [0.219, 0.613] Fisher vs B=0 p = 0.741
+  10 T -z: sign 8/20 = 0.400 [0.219, 0.613] Fisher vs B=0 p = 0.527 | t_end 6/20 = 0.300 [0.145, 0.519] Fisher vs B=0 p = 1.000
+  10 T: +z vs -z Fisher p = 0.343
+      +z: pulse cell 12/20 vs own pulse-free background 2/20 (A4)
+      -z: pulse cell 8/20 vs own pulse-free background 2/20 (A4)
+
+== C2: mu-weighted net moment per atom M = (1-x) mu_Fe m_Fe + x mu_Gd m_Gd (muB), switched runs
+   'opposing the reversal' requires B * (M_end - M_start) < 0 on average
+ 0.5 T +z: n_sw 18; M_start +0.032, M_end -0.022, B*dM = -0.027 -> field opposing the reversal
+ 0.5 T -z: n_sw 9; M_start +0.010, M_end -0.036, B*dM = +0.023 -> field assisting the reversal
+  10 T +z: n_sw 12; M_start +0.123, M_end -0.031, B*dM = -1.537 -> field opposing the reversal
+  10 T -z: n_sw 8; M_start -0.115, M_end +0.008, B*dM = -1.236 -> field opposing the reversal
+   pulse-free N13 B  +0.5: M(last 2 ps) mean +0.020 muB/atom
+   pulse-free N13 B   +10: M(last 2 ps) mean +0.017 muB/atom
+   pulse-free N13 B  -0.5: M(last 2 ps) mean +0.022 muB/atom
+   pulse-free N13 B   -10: M(last 2 ps) mean -0.002 muB/atom
+   pulse-free N13 B = 0: M(start) mean +0.028 muB/atom
+
+== C3: Ostler sentence kept only if neither 10 T direction lowers P below B = 0 (Fisher p < 0.05)
+   KEEP
