@@ -1,0 +1,4 @@
+panel 0: frame 0, t = 0.00 ps, m_Fe +0.7130, m_Gd -0.5184
+panel 1: frame 6, t = 1.20 ps, m_Fe -0.0113, m_Gd -0.0857
+panel 2: frame 11, t = 2.20 ps, m_Fe -0.0306, m_Gd -0.0378
+panel 3: frame 100, t = 20.00 ps, m_Fe -0.6253, m_Gd +0.4612
