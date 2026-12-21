@@ -1,0 +1,17 @@
+Transient same-sign (ferromagnetic-like) interval: 300 K start (R8 = EQ PD runs) vs T = 0 start
+
+  800 K d5 T=0 : sign-switched  4/20 | def05  0/ 4 (median - ps) | def02  0/ 4 (median - ps) | depth median 0.00
+  800 K d5 300K: sign-switched 11/20 | def05  0/11 (median - ps) | def02  5/11 (median 0.03 ps) | depth median 0.02
+
+  800 K d6 T=0 : sign-switched 16/20 | def05  1/16 (median 0.07 ps) | def02  6/16 (median 0.07 ps) | depth median 0.01
+  800 K d6 300K: sign-switched 19/20 | def05  0/19 (median - ps) | def02 12/19 (median 0.07 ps) | depth median 0.03
+
+ 1100 K d3 T=0 : sign-switched 15/20 | def05  5/15 (median 0.08 ps) | def02 10/15 (median 0.19 ps) | depth median 0.04
+ 1100 K d3 300K: sign-switched 20/20 | def05  7/20 (median 0.06 ps) | def02 20/20 (median 0.27 ps) | depth median 0.05
+
+ 1100 K d6 T=0 : sign-switched 20/20 | def05 20/20 (median 1.10 ps) | def02 20/20 (median 1.52 ps) | depth median 0.10
+ 1100 K d6 300K: sign-switched 17/20 | def05  3/17 (median 0.08 ps) | def02 17/17 (median 1.03 ps) | depth median 0.04
+
+ 2600 K d7 T=0 : sign-switched 10/20 | def05  0/10 (median - ps) | def02 10/10 (median 0.23 ps) | depth median 0.03
+ 2600 K d7 300K: sign-switched 12/20 | def05  0/12 (median - ps) | def02  6/12 (median 0.04 ps) | depth median 0.02
+

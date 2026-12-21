@@ -72,6 +72,11 @@ paper/figure/*
 !paper/figure/make_fig6_longtail.py
 !paper/figure/make_rebuttal_e123.py
 !paper/figure/fig6_phase_tend_vs_20ps_values.csv
+!paper/figure/make_eq_figs.py
+!paper/figure/fig6_phase_eq_values.csv
+!paper/figure/eq_headline_stats.txt
 paper/revision/e2/results/runs/
 paper/revision/longtail/runs/
 paper/revision/longtail/runs_scans/
+paper/revision/longtail/runs_r8_local/
+paper/revision/longtail/runs_r8_ovito/
