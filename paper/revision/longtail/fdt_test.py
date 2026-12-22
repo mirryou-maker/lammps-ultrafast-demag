@@ -157,7 +157,7 @@ def spin_temps(frames, J, cut, K):
         s = arr[:, 5:8]
         g = np.zeros_like(s)
         np.add.at(g, rows, vals[:, None] * s[cols])
-        g[:, 2] += K * s[:, 2]
+        g[:, 2] += K * s[:, 2]          # LAMMPS fix precession/spin uses 2K here; K ~ 5e-5 eV vs exchange sums ~0.1 eV, negligible (review 2026-12-22)
         cr = np.cross(s, g)
         num = (cr ** 2).sum(1)
         den = (s * g).sum(1)
@@ -193,7 +193,7 @@ def analyze():
             w.writerow({k: (f"{v:.5g}" if isinstance(v, float) else v) for k, v in r.items()})
     lines = ["FDT equilibrium test (CTRL_PLAN_2026-12-21 part b). Means over seeds, +- 95% t-interval.",
              "T_est: Python spin-temperature estimator (unscaled precession frequency); T_lmp: LAMMPS compute spin",
-             "(uses the stored, moment-scaled fm; shown for reference only).", ""]
+             "(reads fm after pair->compute rewrites it unscaled, so it evaluates the same torque; implementation check, not independent).", ""]
     hdr = f"{'arm':6} {'T':>5} {'n':>2}  {'|m_Fe|':>16} {'|m_Gd|':>16}  {'T_est Fe':>15} {'T_est Gd':>15}  {'T_lmp Fe':>8} {'T_lmp Gd':>8}"
     lines.append(hdr)
     summ = {}

@@ -1,6 +1,6 @@
 FDT equilibrium test (CTRL_PLAN_2026-12-21 part b). Means over seeds, +- 95% t-interval.
 T_est: Python spin-temperature estimator (unscaled precession frequency); T_lmp: LAMMPS compute spin
-(uses the stored, moment-scaled fm; shown for reference only).
+(reads fm after pair->compute rewrites it unscaled, so it evaluates the same torque; implementation check, not independent).
 
 arm        T  n            |m_Fe|           |m_Gd|         T_est Fe        T_est Gd  T_lmp Fe T_lmp Gd
 REF      150  4  0.8920+-0.0004  0.8031+-0.0011    150.0+-  0.8   150.6+-  1.5     150.1    149.9
