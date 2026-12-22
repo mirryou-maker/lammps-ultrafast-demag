@@ -1,0 +1,74 @@
+FIELD2: field switched on at the pulse start; target fields B (LAMMPS nominal = B/2).
+Rules: FIELD2_PLAN_2026-12-22.md (written before the runs). Campaign P: 800 K, d = 5, n = 40 paired replicas;
+campaign Q: no pulse, n = 20. Primary read-out: sign criterion at 20 ps (sw_sign_last2).
+
+== F0: identical start state within each replica (fe_start, gd_start, seed, host)
+replicas checked: 60; replicas with differing start state: 0
+-> paired analysis valid
+
+== F4: start state at the pulse start (shared by all arms of a replica)
+P: m_Fe +0.697 (min +0.555), m_Gd -0.514, net M +0.023 +- 0.019 mu_B/atom (sd); n(m_Fe<0) = 0/40; n(|m_Fe|<0.3) = 0/40; n(M<0) = 3/40
+Q: m_Fe +0.672 (min +0.553), m_Gd -0.496, net M +0.022 +- 0.016 mu_B/atom (sd); n(m_Fe<0) = 0/20; n(|m_Fe|<0.3) = 0/20; n(M<0) = 3/20
++B is parallel to the Fe magnetization at the pulse start (Fe along +z) in every replica with m_Fe > 0.
+
+== Rates, criterion sign (primary)
+P  B    +0 T : 20/40 = 0.500 [0.352, 0.648]
+P  B  +0.5 T : 28/40 = 0.700 [0.546, 0.819]
+P  B  -0.5 T : 22/40 = 0.550 [0.398, 0.693]
+P  B   +10 T : 18/40 = 0.450 [0.307, 0.602]
+P  B   -10 T : 29/40 = 0.725 [0.572, 0.839]
+Q  B    +0 T : 2/20 = 0.100 [0.028, 0.301]
+Q  B  +0.5 T : 0/20 = 0.000 [0.000, 0.161]
+Q  B  -0.5 T : 0/20 = 0.000 [0.000, 0.161]
+Q  B   +10 T : 0/20 = 0.000 [0.000, 0.161]
+Q  B   -10 T : 0/20 = 0.000 [0.000, 0.161]
+
+== Rates, criterion t_end, 4 ps (secondary, F3)
+P  B    +0 T : 12/40 = 0.300 [0.181, 0.454]
+P  B  +0.5 T : 11/40 = 0.275 [0.161, 0.428]
+P  B  -0.5 T : 12/40 = 0.300 [0.181, 0.454]
+P  B   +10 T : 7/40 = 0.175 [0.087, 0.319]
+P  B   -10 T : 16/40 = 0.400 [0.263, 0.554]
+Q  B    +0 T : 0/20 = 0.000 [0.000, 0.161]
+Q  B  +0.5 T : 0/20 = 0.000 [0.000, 0.161]
+Q  B  -0.5 T : 0/20 = 0.000 [0.000, 0.161]
+Q  B   +10 T : 0/20 = 0.000 [0.000, 0.161]
+Q  B   -10 T : 0/20 = 0.000 [0.000, 0.161]
+
+== F1 primary: paired exact McNemar, n = 40, Holm over 6 comparisons (sw_sign_last2)
+B  +0.5 vs    +0: P 0.700 vs 0.500, diff +0.200 [+0.018, +0.363] (Newcombe); discordant 11:3 (concordant sw 17, no-sw 9); p = 0.0574, Holm p = 0.3134 -> not resolved
+B  -0.5 vs    +0: P 0.550 vs 0.500, diff +0.050 [-0.172, +0.266] (Newcombe); discordant 12:10 (concordant sw 10, no-sw 8); p = 0.8318, Holm p = 1.0000 -> not resolved
+B   +10 vs    +0: P 0.450 vs 0.500, diff -0.050 [-0.275, +0.182] (Newcombe); discordant 11:13 (concordant sw 7, no-sw 9); p = 0.8388, Holm p = 1.0000 -> not resolved
+B   -10 vs    +0: P 0.725 vs 0.500, diff +0.225 [-0.005, +0.426] (Newcombe); discordant 16:7 (concordant sw 13, no-sw 4); p = 0.0931, Holm p = 0.3726 -> not resolved
+B  +0.5 vs  -0.5: P 0.700 vs 0.550, diff +0.150 [-0.059, +0.342] (Newcombe); discordant 12:6 (concordant sw 16, no-sw 6); p = 0.2379, Holm p = 0.7137 -> not resolved
+B   +10 vs   -10: P 0.450 vs 0.725, diff -0.275 [-0.486, -0.025] (Newcombe); discordant 8:19 (concordant sw 10, no-sw 3); p = 0.0522, Holm p = 0.3134 -> not resolved
+
+== F3 secondary: paired exact McNemar, n = 40, Holm over 6 comparisons (sw_prod_tend)
+B  +0.5 vs    +0: P 0.275 vs 0.300, diff -0.025 [-0.220, +0.173] (Newcombe); discordant 8:9 (concordant sw 3, no-sw 20); p = 1.0000, Holm p = 1.0000 -> not resolved
+B  -0.5 vs    +0: P 0.300 vs 0.300, diff +0.000 [-0.212, +0.212] (Newcombe); discordant 10:10 (concordant sw 2, no-sw 18); p = 1.0000, Holm p = 1.0000 -> not resolved
+B   +10 vs    +0: P 0.175 vs 0.300, diff -0.125 [-0.303, +0.064] (Newcombe); discordant 5:10 (concordant sw 2, no-sw 23); p = 0.3018, Holm p = 1.0000 -> not resolved
+B   -10 vs    +0: P 0.400 vs 0.300, diff +0.100 [-0.106, +0.295] (Newcombe); discordant 11:7 (concordant sw 5, no-sw 17); p = 0.4807, Holm p = 1.0000 -> not resolved
+B  +0.5 vs  -0.5: P 0.275 vs 0.300, diff -0.025 [-0.220, +0.173] (Newcombe); discordant 8:9 (concordant sw 3, no-sw 20); p = 1.0000, Holm p = 1.0000 -> not resolved
+B   +10 vs   -10: P 0.175 vs 0.400, diff -0.225 [-0.410, -0.016] (Newcombe); discordant 5:14 (concordant sw 2, no-sw 19); p = 0.0636, Holm p = 0.3814 -> not resolved
+
+== Detectability (exact McNemar, all discordant pairs one way)
+raw 0.05: needs >= 6 one-way discordant pairs, i.e. |diff| >= 0.150 at n = 40
+Holm first step 0.05/6: needs >= 8 one-way discordant pairs, i.e. |diff| >= 0.200 at n = 40
+
+== F2: pulse-free backgrounds (Q, sign criterion) and excess over background
+B    +0 T: background 2/20 = 0.100 [0.028, 0.301]; upper bound > 0.10 -> excess test Fisher P (20/40) vs Q (2/20): p = 0.003774
+B  +0.5 T: background 0/20 = 0.000 [0.000, 0.161]; upper bound > 0.10 -> excess test Fisher P (28/40) vs Q (0/20): p = 1.073e-07
+B  -0.5 T: background 0/20 = 0.000 [0.000, 0.161]; upper bound > 0.10 -> excess test Fisher P (22/40) vs Q (0/20): p = 9.378e-06
+B   +10 T: background 0/20 = 0.000 [0.000, 0.161]; upper bound > 0.10 -> excess test Fisher P (18/40) vs Q (0/20): p = 0.0001817
+B   -10 T: background 0/20 = 0.000 [0.000, 0.161]; upper bound > 0.10 -> excess test Fisher P (29/40) vs Q (0/20): p = 2.259e-08
+(upper Wilson bound for 0/20 is 0.161 > 0.10, so the excess test is reported for every field)
+
+== Falsification of the paired premise: B = 0 here vs EQ PD 800 K, d = 5 (iREMB, other seeds)
+FIELD2 B = 0: 20/40 = 0.500 [0.352, 0.648] ; EQ: 11/20 = 0.550 [0.342, 0.742] ; Fisher p = 0.7881 -> consistent
+(t_end, secondary: FIELD2 12/40 = 0.300 [0.181, 0.454] vs EQ 6/20 = 0.300 [0.145, 0.519]; Fisher p = 1.0000)
+   B = 0 on ubuntu98: 12/24 = 0.500 [0.314, 0.686]
+   B = 0 on ubuntu94: 8/16 = 0.500 [0.280, 0.720]
+
+== F5 verdict (manuscript)
+No comparison passes F1: no field effect resolved at 0.5 T or 10 T in either direction at this cell; remove the 0.5 T sentence (0.90 vs 0.55).
+Ostler sentence (10 T does not reduce switching): keep
