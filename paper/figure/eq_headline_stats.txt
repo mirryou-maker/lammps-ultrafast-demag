@@ -1,6 +1,7 @@
 headline 1100 K d6, 300 K start (R8 runs = EQ PD), n = 20
 switched: sign 17/20, t_end 11/20
 tau_Fe = 0.508 +/- 0.049 ps, tau_Gd = 1.151 +/- 0.324 ps (n = 20; fit |m_z| = m0 exp(-t/tau), 0-0.5 ps), ratio 2.26
+ratio of means, bootstrap over reps (20000, seed 20261222): 95% CI [2.10, 2.49]
 same-sign interval (> 1 sample) in 3/20 runs, median 0.080 ps; among the 17 sign-switched runs: 3/17, median 0.080 ps
 pulse-start m_z (mean): Fe +0.658, Gd -0.485
 sign-switched runs: first m_Fe < -0.02 at median 1.33 ps [1.07, 1.71], first m_Gd > +0.02 at median 3.10 ps [2.63, 3.42]; Gd later than Fe in 17/17

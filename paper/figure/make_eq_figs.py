@@ -12,7 +12,8 @@ Inputs (CSV only):
                                                     m_z(t) of the 20 headline runs (copied from iREMB)
 Read-outs: sign criterion at 20 ps (primary, filled), production criterion at t_end = 0.8 d ps (open).
 Outputs (this folder): fig_sublattice_eq.png, fig6_phase_eq.png, figS5_dc_eq.png,
-  fig_composition_eq.png, figS2_sensitivity_eq.png, figS3_size_eq.png, fig_field_eq.png,
+  fig_composition_eq.png, figS2_sensitivity_eq.png, figS3_size_eq.png, fig_field_eq.png
+  (the field figure also reads results/ctrl_ledger_w*.csv: -z field and pulse-free backgrounds),
   eq_headline_stats.txt
 """
 import csv
@@ -128,7 +129,7 @@ def fig_sublattice():
                    key=lambda f: int(Path(f).parent.name.rsplit("_r", 1)[1]))
     assert len(files) == 20, len(files)
     led = {int(r["rep"]): r for r in sel(EQ, peak_Te=1100.0, dmult=6.0) if r["campaign"] == "PD"}
-    tf, tg, dur, out, cross = [], [], [], [], []
+    tf, tg, dur, out, cross = [], [], [], [], []  # tf, tg become arrays below
     for f in files:
         rep = int(Path(f).parent.name.rsplit("_r", 1)[1])
         t, fe, gd = traj(f)
@@ -154,10 +155,15 @@ def fig_sublattice():
     nff_sw = sum(1 for r, d in zip(sorted(led), dur) if d > 0.008 and r in sw_reps)
     med = float(np.median([d for d in dur if d > 0.008]))
     med_sw = float(np.median([d for r, d in zip(sorted(led), dur) if d > 0.008 and r in sw_reps]))
+    tf, tg = np.array(tf), np.array(tg)
     s = [f"headline 1100 K d6, 300 K start (R8 runs = EQ PD), n = {len(files)}",
          f"switched: sign {ks}/20, t_end {kt}/20",
          f"tau_Fe = {np.mean(tf):.3f} +/- {np.std(tf):.3f} ps, tau_Gd = {np.mean(tg):.3f} +/- {np.std(tg):.3f} ps "
          f"(n = {len(tf)}; fit |m_z| = m0 exp(-t/tau), 0-0.5 ps), ratio {np.mean(tg)/np.mean(tf):.2f}",
+         "ratio of means, bootstrap over reps (20000, seed 20261222): 95%% CI [%.2f, %.2f]" % tuple(
+             np.percentile([np.mean(tg[i]) / np.mean(tf[i]) for i in
+                            [np.random.default_rng(20261222 + b).integers(0, len(tf), len(tf)) for b in range(20000)]],
+                           [2.5, 97.5])),
          f"same-sign interval (> 1 sample) in {nff}/20 runs, median {med:.3f} ps; "
          f"among the {len(sw_reps)} sign-switched runs: {nff_sw}/{len(sw_reps)}, median {med_sw:.3f} ps",
          f"pulse-start m_z (mean): Fe {np.mean([float(led[r]['fe_start']) for r in led]):+.3f}, "
@@ -368,18 +374,34 @@ def fig_size():
 
 
 def fig_field():
-    rows = [ref_800_5()] + [sel_c(EQ, "F", bz=b) for b in (0.5, 10.0)]
-    labels = ["0 T", "0.5 T", "10 T\nopposing"]
-    fig, ax = plt.subplots(figsize=(3.8, 2.9))
-    w = 0.38
-    for i in range(3):
+    """B along z at 800 K, d = 5. +z: EQ campaign F; -z: CTRL campaign Fm (lt_ctrl.py);
+    crosses: pulse-free background of the same field (CTRL campaign N, N_side 13)."""
+    CT = load("ctrl_ledger_w*.csv")
+    fields = [-10.0, -0.5, 0.0, 0.5, 10.0]
+    rows, bg = [], []
+    for b in fields:
+        if b == 0:
+            rows.append(ref_800_5())
+        elif b > 0:
+            rows.append(sel_c(EQ, "F", bz=b))
+        else:
+            rows.append(sel_c(CT, "Fm", bz=b))
+        bg.append(sel_c(CT, "N", bz=b, nside=13.0))
+    labels = ["$-10$ T", "$-0.5$ T", "0 T", "+0.5 T", "+10 T"]
+    fig, ax = plt.subplots(figsize=(4.6, 2.9))
+    w = 0.36
+    for i in range(len(fields)):
         for col, off, color, lab in [("sw_sign_last2", -w / 2, "tab:blue", "20 ps, sign"),
                                      ("sw_prod_tend", w / 2, "0.75", r"$t_\mathrm{end}=4$ ps")]:
             (p, lo, hi), k, n = pk(rows[i], col)
             ax.bar(i + off, p, w, yerr=[[lo], [hi]], color=color, capsize=3, label=lab if i == 0 else None)
             ax.text(i + off, min(p + hi, 1.0) + 0.03, f"{k}/{n}", ha="center", fontsize=6.5)
-    ax.set_xticks(range(3), labels)
-    ax.legend(loc="upper center", frameon=False, ncol=2)
+        (p, lo, hi), k, n = pk(bg[i], "sw_sign_last2")
+        ax.errorbar(i - w / 2, p, yerr=[[lo], [hi]], fmt="x", color="k", ms=5, capsize=2, lw=0.8,
+                    label="no pulse, 20 ps" if i == 0 else None)
+    ax.set_xticks(range(len(fields)), labels)
+    ax.set_xlabel(r"applied field along $z$ (initial Fe direction: $+z$)")
+    ax.legend(loc="upper center", frameon=False, ncol=3)
     ax.set_title(r"800 K, $d=5$, 300 K start", loc="left", fontsize=8)
     ax.set_ylabel("switching probability")
     ax.set_ylim(0, 1.3)
