@@ -62,6 +62,7 @@ B  -0.5 T: background 0/20 = 0.000 [0.000, 0.161]; upper bound > 0.10 -> excess 
 B   +10 T: background 0/20 = 0.000 [0.000, 0.161]; upper bound > 0.10 -> excess test Fisher P (18/40) vs Q (0/20): p = 0.0001817
 B   -10 T: background 0/20 = 0.000 [0.000, 0.161]; upper bound > 0.10 -> excess test Fisher P (29/40) vs Q (0/20): p = 2.259e-08
 (upper Wilson bound for 0/20 is 0.161 > 0.10, so the excess test is reported for every field)
+zero-field background here 2/20 vs CTRL N13 0/40: Fisher p = 0.107; pooled 2/60 = 0.033 [0.009, 0.114]
 
 == Falsification of the paired premise: B = 0 here vs EQ PD 800 K, d = 5 (iREMB, other seeds)
 FIELD2 B = 0: 20/40 = 0.500 [0.352, 0.648] ; EQ: 11/20 = 0.550 [0.342, 0.742] ; Fisher p = 0.7881 -> consistent
@@ -72,3 +73,8 @@ FIELD2 B = 0: 20/40 = 0.500 [0.352, 0.648] ; EQ: 11/20 = 0.550 [0.342, 0.742] ; 
 == F5 verdict (manuscript)
 No comparison passes F1: no field effect resolved at 0.5 T or 10 T in either direction at this cell; remove the 0.5 T sentence (0.90 vs 0.55).
 Ostler sentence (10 T does not reduce switching): keep
+
+== Methods count: 300 K-start runs without the withdrawn first field study (EQ campaign F)
+runs 1600; m_Fe(start) < 0: 8; |m_Fe(start)| < 0.3: 12
+largest |dP| on excluding them: 0.047 at (('PD', '', '1', '0.25', '13', '800', '1'), 'sw_sign_last2'); max per cell: 2
+FIELD2 distinct start states: 60, none with |m_Fe| < 0.3 (F4 above)

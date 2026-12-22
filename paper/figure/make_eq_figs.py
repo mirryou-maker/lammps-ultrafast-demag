@@ -412,6 +412,40 @@ def fig_field():
     print(HERE / "fig_field_eq.png")
 
 
+def fig_field2():
+    """FIELD2 (lt_field2.py, FIELD2_PLAN_2026-12-22.md): target field B along z switched on at the pulse start,
+    800 K, d = 5, 300 K start; n = 40 paired replicas per field (campaign P); crosses: pulse-free runs in the
+    same field (campaign Q, n = 20). Replaces fig_field (first field study, withdrawn)."""
+    F2 = load("field2_ledger_9[48]_w*.csv")
+    fields = [-10.0, -0.5, 0.0, 0.5, 10.0]
+    labels = ["$-10$ T", "$-0.5$ T", "0", "+0.5 T", "+10 T"]
+    fig, ax = plt.subplots(figsize=(4.6, 2.9))
+    w = 0.36
+    for i, b in enumerate(fields):
+        rows = [r for r in F2 if r["campaign"] == "P" and float(r["bz"]) == b]
+        bg = [r for r in F2 if r["campaign"] == "Q" and float(r["bz"]) == b]
+        assert len(rows) == 40 and len(bg) == 20, (b, len(rows), len(bg))
+        for col, off, color, lab in [("sw_sign_last2", -w / 2, "tab:blue", "20 ps, sign"),
+                                     ("sw_prod_tend", w / 2, "0.75", r"$t_\mathrm{end}=4$ ps")]:
+            (p, lo, hi), k, n = pk(rows, col)
+            ax.bar(i + off, p, w, yerr=[[lo], [hi]], color=color, capsize=3, label=lab if i == 0 else None)
+            ax.text(i + off, min(p + hi, 1.0) + 0.03, f"{k}/{n}", ha="center", fontsize=6.5)
+        (p, lo, hi), k, n = pk(bg, "sw_sign_last2")
+        ax.errorbar(i - w / 2, p, yerr=[[lo], [hi]], fmt="x", color="k", ms=5, capsize=2, lw=0.8,
+                    label="no pulse, 20 ps" if i == 0 else None)
+    ax.set_xticks(range(len(fields)), labels)
+    ax.set_xlabel(r"field along $z$, on from the pulse start ($+z$: parallel to Fe)")
+    ax.legend(loc="upper center", frameon=False, ncol=3)
+    ax.set_title(r"800 K, $d=5$, 300 K start", loc="left", fontsize=8)
+    ax.set_ylabel("switching probability")
+    ax.set_ylim(0, 1.3)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    fig.tight_layout()
+    fig.savefig(HERE / "fig_field2.png", dpi=300)
+    plt.close(fig)
+    print(HERE / "fig_field2.png")
+
+
 if __name__ == "__main__":
     fig_sublattice()
     fig6()
@@ -420,3 +454,4 @@ if __name__ == "__main__":
     fig_sensitivity()
     fig_size()
     fig_field()
+    fig_field2()

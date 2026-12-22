@@ -203,6 +203,11 @@ for bz in FIELDS:
         line += "; upper bound <= 0.10"
     L.append(line)
 L.append(f"(upper Wilson bound for 0/20 is {wilson(0, 20)[1]:.3f} > 0.10, so the excess test is reported for every field)")
+ct = [r for f in sorted(glob.glob(str(RES / "ctrl_ledger_w*.csv"))) for r in csv.DictReader(open(f, newline=""))
+      if r["campaign"] == "N" and r["nside"] == "13" and float(r["bz"]) == 0]
+kc, kq0 = sum(int(r["sw_sign_last2"]) for r in ct), sum(outcome("Q", 0.0, "sw_sign_last2"))
+L.append(f"zero-field background here {kq0}/20 vs CTRL N13 {kc}/{len(ct)}: Fisher p = {fisher(kq0, 20, kc, len(ct)):.3f}; "
+         f"pooled {fp(kq0 + kc, 20 + len(ct))}")
 L.append("")
 
 # ------------------------------------------------------------------ falsification
@@ -239,6 +244,32 @@ if not any_sig:
 ostler_rev = any(results[("sw_sign_last2", b, 0.0)][3] < ALPHA and
                  results[("sw_sign_last2", b, 0.0)][0] < results[("sw_sign_last2", b, 0.0)][1] for b in (10.0, -10.0))
 L.append("Ostler sentence (10 T does not reduce switching): " + ("REVERSE" if ostler_rev else "keep"))
+
+L.append("")
+
+# ------------------------------------------------------------------ Methods count (F5: first field study withdrawn)
+L.append("== Methods count: 300 K-start runs without the withdrawn first field study (EQ campaign F)")
+EQ = [r for f in sorted(glob.glob(str(RES / "eq_ledger_w*.csv"))) for r in csv.DictReader(open(f, newline=""))]
+for f in sorted(glob.glob(str(RES / "r8_ledger_w*.csv"))):
+    for r in csv.DictReader(open(f, newline="")):
+        EQ.append(dict(r, campaign="PD", param="", scale="1", xgd="0.25", nside="13", bz="0"))
+EQ = [r for r in EQ if r["campaign"] != "F"]
+fe = [float(r["fe_start"]) for r in EQ]
+L.append(f"runs {len(EQ)}; m_Fe(start) < 0: {sum(x < 0 for x in fe)}; |m_Fe(start)| < 0.3: "
+         f"{sum(abs(x) < 0.3 for x in fe)}")
+grp = defaultdict(list)
+for r in EQ:
+    grp[(r["campaign"], r["param"], r["scale"], r["xgd"], r["nside"], r["peak_Te"], r["dmult"])].append(r)
+dmax, worst = 0.0, None
+for key, rs in grp.items():
+    keep = [r for r in rs if abs(float(r["fe_start"])) >= 0.3]
+    for crit in ("sw_sign_last2", "sw_prod_tend"):
+        dp = abs(sum(int(r[crit]) for r in keep) / len(keep) - sum(int(r[crit]) for r in rs) / len(rs))
+        if dp > dmax:
+            dmax, worst = dp, (key, crit)
+L.append(f"largest |dP| on excluding them: {dmax:.3f} at {worst}; max per cell: "
+         f"{max(sum(abs(float(r['fe_start'])) < 0.3 for r in rs) for rs in grp.values())}")
+L.append(f"FIELD2 distinct start states: {sum(NREP.values())}, none with |m_Fe| < 0.3 (F4 above)")
 
 out = "\n".join(L) + "\n"
 (RES / "field2_summary.txt").write_text(out, encoding="utf-8")
