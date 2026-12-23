@@ -211,12 +211,16 @@ L.append(f"zero-field background here {kq0}/20 vs CTRL N13 {kc}/{len(ct)}: Fishe
 # sensitivity: weakest phase-diagram cells (sign criterion, P < 0.25) against the pre-stated CTRL
 # background (rule A1) and against the pooled zero-field pulse-free background
 kb, nb = kq0 + kc, 20 + len(ct)
-L.append(f"weak PD cells (sign, P < 0.25): Fisher p vs CTRL {kc}/{len(ct)} (rule A1) and vs pooled {kb}/{nb}")
-for c in csv.DictReader(open(RES / "eq_cells.csv", newline="")):
-    if c["study"] == "PD" and c["criterion"] == "sign" and int(c["k"]) / int(c["n"]) < 0.25:
-        k, n = int(c["k"]), int(c["n"])
-        L.append(f"  {float(c['peak_Te']):g} K, d = {float(c['d']):g}: {k}/{n}: "
-                 f"p = {fisher(k, n, kc, len(ct)):.4f} (A1), {fisher(k, n, kb, nb):.4f} (pooled)")
+L.append(f"weak PD cells (sign, P < 0.25): Fisher p vs CTRL {kc}/{len(ct)} (rule A1) and vs pooled {kb}/{nb}; "
+         "Holm over these cells in brackets")
+weak = [c for c in csv.DictReader(open(RES / "eq_cells.csv", newline=""))
+        if c["study"] == "PD" and c["criterion"] == "sign" and int(c["k"]) / int(c["n"]) < 0.25]
+pa = [fisher(int(c["k"]), int(c["n"]), kc, len(ct)) for c in weak]
+pb = [fisher(int(c["k"]), int(c["n"]), kb, nb) for c in weak]
+ha, hb = holm(pa), holm(pb)
+for i, c in enumerate(weak):
+    L.append(f"  {float(c['peak_Te']):g} K, d = {float(c['d']):g}: {c['k']}/{c['n']}: "
+             f"p = {pa[i]:.4f} [{ha[i]:.4f}] (A1), {pb[i]:.4f} [{hb[i]:.4f}] (pooled)")
 L.append("")
 
 # ------------------------------------------------------------------ falsification
