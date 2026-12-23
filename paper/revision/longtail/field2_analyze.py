@@ -208,6 +208,15 @@ ct = [r for f in sorted(glob.glob(str(RES / "ctrl_ledger_w*.csv"))) for r in csv
 kc, kq0 = sum(int(r["sw_sign_last2"]) for r in ct), sum(outcome("Q", 0.0, "sw_sign_last2"))
 L.append(f"zero-field background here {kq0}/20 vs CTRL N13 {kc}/{len(ct)}: Fisher p = {fisher(kq0, 20, kc, len(ct)):.3f}; "
          f"pooled {fp(kq0 + kc, 20 + len(ct))}")
+# sensitivity: weakest phase-diagram cells (sign criterion, P < 0.25) against the pre-stated CTRL
+# background (rule A1) and against the pooled zero-field pulse-free background
+kb, nb = kq0 + kc, 20 + len(ct)
+L.append(f"weak PD cells (sign, P < 0.25): Fisher p vs CTRL {kc}/{len(ct)} (rule A1) and vs pooled {kb}/{nb}")
+for c in csv.DictReader(open(RES / "eq_cells.csv", newline="")):
+    if c["study"] == "PD" and c["criterion"] == "sign" and int(c["k"]) / int(c["n"]) < 0.25:
+        k, n = int(c["k"]), int(c["n"])
+        L.append(f"  {float(c['peak_Te']):g} K, d = {float(c['d']):g}: {k}/{n}: "
+                 f"p = {fisher(k, n, kc, len(ct)):.4f} (A1), {fisher(k, n, kb, nb):.4f} (pooled)")
 L.append("")
 
 # ------------------------------------------------------------------ falsification
