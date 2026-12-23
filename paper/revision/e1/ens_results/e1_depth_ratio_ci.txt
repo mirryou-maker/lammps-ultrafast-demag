@@ -1,0 +1,10 @@
+POST HOC (written 2026-12-23; not pre-registered).
+seeds [21, 22, 23, 24, 25, 26, 27, 28]; t_end 15.00 ps
+frozen depth per seed:  0.2555 0.2512 0.2722 0.2559 0.2493 0.2541 0.2522 0.2559
+uniform depth per seed: 0.2451 0.2242 0.2383 0.2415 0.2304 0.2173 0.2242 0.2377
+mean frozen 0.2558 (sd 0.0070), uniform 0.2323 (sd 0.0098)
+ratio frozen/uniform = 1.1008  (excess 10.1%)
+(1) Fieller 95% (independent arms, df 12.0): [1.0592, 1.1448]
+(2) bootstrap 95% (independent arms, 200000 resamples): [1.0670, 1.1388]
+(3) paired bootstrap 95% (matched seeds, 200000 resamples): [1.0731, 1.1299]
+matched-seed correlation of depths: r = +0.412
