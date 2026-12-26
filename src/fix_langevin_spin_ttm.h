@@ -41,9 +41,24 @@
      alpha_t: transverse (bath-coupling) damping, same meaning as in
        fix langevin/spin
      seed: RNG seed, same meaning as in fix langevin/spin
-     ttm-fix-ID: ID of a previously defined `fix ttm` (or ttm/grid, etc.)
-       instance whose electron-temperature grid supplies the local spin
-       bath temperature
+     ttm-fix-ID: ID of a previously defined `fix ttm`, `fix ttm/grid`
+       or `fix ttm/mod` instance whose electron-temperature grid supplies
+       the local spin bath temperature, or NONE together with the
+       te_table keyword (below)
+   Optional keywords:
+     mu_fdt mu_ref   FDT-consistent 1/sqrt(mu_i) noise (see .cpp)
+     te_table file   replay a prescribed T_e(z,t) instead of reading a
+       live ttm grid (used for rigid-lattice controls that must see the
+       exact electron-temperature history recorded in a live-lattice
+       run). File format: comment lines start with '#'; first data line
+       "nbins zlo zhi"; each following line "t T_1 ... T_nbins" with t =
+       timestep*dt (simulation time units, i.e. counted from timestep 0;
+       use reset_timestep 0 before the replayed stage), strictly increasing. T_e is
+       piecewise constant in z (bins between zlo and zhi, clamped at the
+       ends) and linear in t (held constant outside the table range).
+     te_axis x|y|z   axis along which te_table bins are laid out
+       (default z; use x to replay fix ttm/mod, whose laser source and
+       surfaces are defined along x)
 
    Design note: this class inherits FixLangevinSpin so that
    fix_nve_spin.cpp's `dynamic_cast<FixLangevinSpin*>` lookup (which
@@ -65,6 +80,8 @@ FixStyle(langevin/spin/ttm,FixLangevinSpinTTM);
 
 #include "fix_langevin_spin.h"
 
+#include <vector>
+
 namespace LAMMPS_NS {
 
 class FixLangevinSpinTTM : public FixLangevinSpin {
@@ -78,6 +95,20 @@ class FixLangevinSpinTTM : public FixLangevinSpin {
  protected:
   char *ttm_id;
   class FixTTM *fix_ttm;
+  class FixTTMMod *fix_ttm_mod;
+
+  // optional prescribed T_e(z,t) table (keyword te_table)
+  char *te_table_file;
+  int te_nbins;
+  double te_zlo, te_zhi;    // bin range along te_axis
+  int te_axis;              // 0/1/2 = x/y/z (keyword te_axis, default z)
+  std::vector<double> te_times;
+  std::vector<std::vector<double>> te_vals;
+  std::vector<double> te_now;    // interpolated row for the current step
+  bigint te_cached_step;
+  void read_te_table(const char *);
+  double table_T_electron(double *);
+  double local_T_electron(double *);
 
   // optional FDT-consistent per-atom moment scaling of the noise
   // (keyword `mu_fdt mu_ref`): pre-scale sigma_i by sqrt(mu_i/mu_ref) so

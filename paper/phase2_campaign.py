@@ -17,6 +17,9 @@ Stages (CLI arg):
   extd_fine boundary refinement: d in {4.5,5,5.5,6.5,7,7.5}
          (skips the already-computed 4/6/8 grid points),
          same 4 (set,Te) combos as extd, alpha=0.01          (~480 runs)
+  full_a001  genuine 8x8 (Te x d) phase diagram at literature
+         alpha=0.01, d re-scoped to [1..8] (extd showed d<3
+         is empty at alpha=0.01), n=20, both sets           (~2560 runs)
 
 Usage:  LMP_EXE=... python phase2_campaign.py quick
 Ledger columns: stage,set,alpha,peak_Te,dmult,nside,rep,seed,switched,
@@ -142,6 +145,19 @@ def jobs_for(stage):
                 for d in [4.5, 5.0, 5.5, 6.5, 7.0, 7.5]:
                     for rep in range(20):
                         yield (stage, sname, 0.01, te, d, 13, rep)
+    elif stage == "full_a001":
+        # genuine 8x8 phase diagram at literature alpha=0.01 (parity with
+        # "full", but the d-grid is re-scoped to [1..8] instead of
+        # [0.5..2.25]: extd showed P=0 for d<3 at alpha=0.01 across all
+        # tested (set,Te) combos, so the original full-stage d-range would
+        # be near-empty here. This also extends the extd/extd_fine
+        # cooling-duration recovery study, previously run at only 2
+        # representative Te per set, to the full 8-value Te grid.
+        for sname in SETS:
+            for te in [800.0, 1100.0, 1400.0, 1700.0, 2000.0, 2300.0, 2600.0, 2900.0]:
+                for d in [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]:
+                    for rep in range(20):
+                        yield (stage, sname, 0.01, te, d, 13, rep)
     elif stage == "conv":
         for sname in SETS:
             for nside in [5, 9, 13]:
@@ -157,15 +173,26 @@ def main():
     # parallel workers: P2_WORKERS=N P2_WORKER=k (0-based) partitions jobs by
     # index stride; each worker writes its own ledger shard to avoid append
     # races (merge shards with: cat phase2_ledger_w*.csv >> phase2_ledger.csv)
+    # P2_SET=O|R restricts to one parameter set (for splitting a stage across
+    # two machines, e.g. set O on host A, set R on host B).
+    # P2_HOST_TAG=<tag> namespaces the ledger shard filename
+    # (phase2_ledger_<tag>_w{k}.csv) so shards from different machines never
+    # collide when copied into the same directory for merging.
     import os
     nw = int(os.environ.get("P2_WORKERS", "1"))
     wk = int(os.environ.get("P2_WORKER", "0"))
+    set_filter = os.environ.get("P2_SET")
+    host_tag = os.environ.get("P2_HOST_TAG")
     global LEDGER
     main_done = load_ledger()          # skip anything already in main ledger
     if nw > 1:
-        LEDGER = HERE / f"phase2_ledger_w{wk}.csv"
+        tag = f"{host_tag}_" if host_tag else ""
+        LEDGER = HERE / f"phase2_ledger_{tag}w{wk}.csv"
     done = main_done | load_ledger()
-    todo = [j for i, j in enumerate(jobs_for(stage))
+    jobs = jobs_for(stage)
+    if set_filter:
+        jobs = (j for j in jobs if j[1] == set_filter)
+    todo = [j for i, j in enumerate(jobs)
             if i % nw == wk
             and (j[0], j[1], f"{j[2]:g}", f"{j[3]:g}", f"{j[4]:g}", str(j[5]),
                  str(j[6])) not in done]

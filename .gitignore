@@ -24,6 +24,15 @@ src/*
 !src/fix_nve_spin.h.patched
 !src/fix_ttm.cpp.patched
 !src/fix_ttm.h.patched
+!src/fix_ttm_mod.cpp.patched
+!src/fix_ttm_mod.h.patched
+
+# --- runnable examples ---
+!examples/
+!examples/**/
+examples/**/out/
+!examples/**/*.py
+!examples/**/*.md
 
 # --- paper figure sources: simulation drivers, analysis scripts, data ---
 !paper/
@@ -46,3 +55,40 @@ analysis/*
 !analysis/gdfeco_*.png
 !analysis/ttm_spin_demag_plot.png
 paper/phase2_ledger_w*.csv
+
+# --- JMMM major revision (2026-12): plan, literature check, E1/E2/E3/J-test drivers ---
+!paper/revision/
+!paper/revision/**/
+!paper/revision/**/*.md
+!paper/revision/**/*.py
+!paper/revision/**/*.pbs
+!paper/revision/**/*.sh
+!paper/revision/**/*.png
+!paper/revision/**/*.csv
+# result summaries / decision files and E1 T_e replay tables (small)
+!paper/revision/**/results/*.txt
+!paper/revision/**/ens_results/*.txt
+# E3 per-run time series: local + _archives/ tarball only
+paper/revision/e3/results/runs/
+# SI figure scripts for the revision (Figs. S9, S10)
+!paper/figure/
+paper/figure/*
+!paper/figure/make_figS_e1.py
+!paper/figure/make_figS_e3.py
+!paper/figure/make_scans_figs.py
+!paper/figure/make_fig6_longtail.py
+!paper/figure/make_rebuttal_e123.py
+!paper/figure/fig6_phase_tend_vs_20ps_values.csv
+!paper/figure/make_eq_figs.py
+!paper/figure/render_ovito_eq.py
+!paper/figure/ovito_frames_eq/
+!paper/figure/ovito_frames_eq/panels.txt
+!paper/figure/fig6_phase_eq_values.csv
+!paper/figure/eq_headline_stats.txt
+paper/revision/e2/results/runs/
+paper/revision/longtail/runs/
+paper/revision/longtail/runs_scans/
+paper/revision/longtail/runs_r8_local/
+paper/revision/longtail/runs_r8_ovito/
+paper/revision/longtail/runs_ctrl/
+paper/revision/longtail/runs_fdt/

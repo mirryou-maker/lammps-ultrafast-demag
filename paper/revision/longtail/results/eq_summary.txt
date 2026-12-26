@@ -1,0 +1,131 @@
+EQ: main studies from a 300 K pre-equilibrated start; analysis against EQ_PLAN_2026-12-19.md
+
+== PD-1: switching probability per cell, 300 K start (Wilson 95%); '*' = n < 20
+-- criterion sign
+   Te0 |                d=1 |                d=2 |                d=3 |                d=4 |                d=5 |                d=6 |                d=7 |                d=8
+   800 |  0.10 [0.03,0.30]  |  0.05 [0.01,0.24]  |  0.15 [0.05,0.36]  |  0.15 [0.05,0.36]  |  0.55 [0.34,0.74]  |  0.95 [0.76,0.99]  |  0.85 [0.64,0.95]  |  0.95 [0.76,0.99] 
+  1100 |  0.05 [0.01,0.24]  |  0.20 [0.08,0.42]  |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  0.85 [0.64,0.95]  |  0.95 [0.76,0.99]  |  0.90 [0.70,0.97] 
+  1400 |  0.10 [0.03,0.30]  |  0.90 [0.70,0.97]  |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  0.90 [0.70,0.97]  |  0.90 [0.70,0.97]  |  0.75 [0.53,0.89] 
+  1700 |  0.35 [0.18,0.57]  |  1.00 [0.84,1.00]  |  0.95 [0.76,0.99]  |  0.95 [0.76,0.99]  |  0.85 [0.64,0.95]  |  0.85 [0.64,0.95]  |  0.75 [0.53,0.89]  |  0.80 [0.58,0.92] 
+  2000 |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  0.85 [0.64,0.95]  |  0.75 [0.53,0.89]  |  0.70 [0.48,0.85]  |  0.55 [0.34,0.74] 
+  2300 |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  0.95 [0.76,0.99]  |  0.85 [0.64,0.95]  |  0.75 [0.53,0.89]  |  0.55 [0.34,0.74]  |  0.65 [0.43,0.82]  |  0.40 [0.22,0.61] 
+  2600 |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  0.90 [0.70,0.97]  |  0.80 [0.58,0.92]  |  0.65 [0.43,0.82]  |  0.65 [0.43,0.82]  |  0.60 [0.39,0.78]  |  0.55 [0.34,0.74] 
+  2900 |  1.00 [0.84,1.00]  |  0.95 [0.76,0.99]  |  0.85 [0.64,0.95]  |  0.95 [0.76,0.99]  |  0.55 [0.34,0.74]  |  0.50 [0.30,0.70]  |  0.60 [0.39,0.78]  |  0.65 [0.43,0.82] 
+
+-- criterion prod20
+   Te0 |                d=1 |                d=2 |                d=3 |                d=4 |                d=5 |                d=6 |                d=7 |                d=8
+   800 |  0.10 [0.03,0.30]  |  0.05 [0.01,0.24]  |  0.15 [0.05,0.36]  |  0.15 [0.05,0.36]  |  0.55 [0.34,0.74]  |  0.95 [0.76,0.99]  |  0.85 [0.64,0.95]  |  0.90 [0.70,0.97] 
+  1100 |  0.05 [0.01,0.24]  |  0.20 [0.08,0.42]  |  1.00 [0.84,1.00]  |  0.95 [0.76,0.99]  |  1.00 [0.84,1.00]  |  0.85 [0.64,0.95]  |  0.95 [0.76,0.99]  |  0.90 [0.70,0.97] 
+  1400 |  0.15 [0.05,0.36]  |  0.90 [0.70,0.97]  |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  0.90 [0.70,0.97]  |  0.90 [0.70,0.97]  |  0.70 [0.48,0.85] 
+  1700 |  0.40 [0.22,0.61]  |  1.00 [0.84,1.00]  |  0.90 [0.70,0.97]  |  0.95 [0.76,0.99]  |  0.90 [0.70,0.97]  |  0.85 [0.64,0.95]  |  0.70 [0.48,0.85]  |  0.80 [0.58,0.92] 
+  2000 |  0.95 [0.76,0.99]  |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  0.85 [0.64,0.95]  |  0.75 [0.53,0.89]  |  0.70 [0.48,0.85]  |  0.55 [0.34,0.74] 
+  2300 |  1.00 [0.84,1.00]  |  1.00 [0.84,1.00]  |  0.95 [0.76,0.99]  |  0.85 [0.64,0.95]  |  0.75 [0.53,0.89]  |  0.55 [0.34,0.74]  |  0.65 [0.43,0.82]  |  0.40 [0.22,0.61] 
+  2600 |  0.95 [0.76,0.99]  |  1.00 [0.84,1.00]  |  0.90 [0.70,0.97]  |  0.80 [0.58,0.92]  |  0.65 [0.43,0.82]  |  0.65 [0.43,0.82]  |  0.60 [0.39,0.78]  |  0.55 [0.34,0.74] 
+  2900 |  1.00 [0.84,1.00]  |  0.90 [0.70,0.97]  |  0.85 [0.64,0.95]  |  0.95 [0.76,0.99]  |  0.55 [0.34,0.74]  |  0.55 [0.34,0.74]  |  0.60 [0.39,0.78]  |  0.65 [0.43,0.82] 
+
+-- criterion tend
+   Te0 |                d=1 |                d=2 |                d=3 |                d=4 |                d=5 |                d=6 |                d=7 |                d=8
+   800 |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.05 [0.01,0.24]  |  0.00 [0.00,0.16]  |  0.30 [0.15,0.52]  |  0.75 [0.53,0.89]  |  0.90 [0.70,0.97]  |  0.95 [0.76,0.99] 
+  1100 |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.10 [0.03,0.30]  |  0.40 [0.22,0.61]  |  0.55 [0.34,0.74]  |  0.50 [0.30,0.70]  |  0.70 [0.48,0.85] 
+  1400 |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.25 [0.11,0.47]  |  0.20 [0.08,0.42]  |  0.30 [0.15,0.52]  |  0.30 [0.15,0.52] 
+  1700 |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.30 [0.15,0.52]  |  0.30 [0.15,0.52]  |  0.15 [0.05,0.36] 
+  2000 |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.05 [0.01,0.24]  |  0.25 [0.11,0.47] 
+  2300 |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.10 [0.03,0.30]  |  0.00 [0.00,0.16] 
+  2600 |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.05 [0.01,0.24]  |  0.10 [0.03,0.30]  |  0.05 [0.01,0.24] 
+  2900 |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.00 [0.00,0.16]  |  0.10 [0.03,0.30] 
+
+== PD-2: d_c(Te0), smallest d with P >= 0.5 (grid) and linear crossing (interp); bootstrap over reps (2000)
+-- criterion sign
+   800 | grid    5 | interp  4.88 | boot [4.53,5.29]
+  1100 | grid    3 | interp  2.38 | boot [2.17,2.47]
+  1400 | grid    2 | interp  1.50 | boot [1.38,1.62]
+  1700 | grid    2 | interp  1.23 | boot [1.00,1.41]
+  2000 | grid  <=1 | interp   <=1 | boot [1.00,1.00]
+  2300 | grid  <=1 | interp   <=1 | boot [1.00,1.00]
+  2600 | grid  <=1 | interp   <=1 | boot [1.00,1.00]
+  2900 | grid  <=1 | interp   <=1 | boot [1.00,1.00]
+   bootstrap fraction with d_c non-increasing in Te0: 0.993
+
+-- criterion prod20
+   800 | grid    5 | interp  4.88 | boot [4.50,5.27]
+  1100 | grid    3 | interp  2.38 | boot [2.17,2.47]
+  1400 | grid    2 | interp  1.47 | boot [1.31,1.60]
+  1700 | grid    2 | interp  1.17 | boot [1.00,1.38]
+  2000 | grid  <=1 | interp   <=1 | boot [1.00,1.00]
+  2300 | grid  <=1 | interp   <=1 | boot [1.00,1.00]
+  2600 | grid  <=1 | interp   <=1 | boot [1.00,1.00]
+  2900 | grid  <=1 | interp   <=1 | boot [1.00,1.00]
+   bootstrap fraction with d_c non-increasing in Te0: 0.990
+
+-- criterion tend
+   800 | grid    6 | interp  5.44 | boot [5.00,5.83]
+  1100 | grid    6 | interp  5.67 | boot [4.78,7.50]
+  1400 | grid   >8 | interp    >8 | boot [6.71,>8]
+  1700 | grid   >8 | interp    >8 | boot [6.00,>8]
+  2000 | grid   >8 | interp    >8 | boot [>8,>8]
+  2300 | grid   >8 | interp    >8 | boot [>8,>8]
+  2600 | grid   >8 | interp    >8 | boot [>8,>8]
+  2900 | grid   >8 | interp    >8 | boot [>8,>8]
+   bootstrap fraction with d_c non-increasing in Te0: 0.000
+
+== PD-3: paired comparison with the T = 0 start (same seeds)
+   sign Te0=   800 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = +0.093 [+0.021, +0.171] (bootstrap 95%), T0-only 9, eq-only 22, exact McNemar p = 0.0294
+   sign Te0=  1100 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = +0.029 [-0.029, +0.086] (bootstrap 95%), T0-only 6, eq-only 10, exact McNemar p = 0.4545
+   sign Te0=  1400 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.036 [-0.093, +0.021] (bootstrap 95%), T0-only 11, eq-only 6, exact McNemar p = 0.3323
+   sign Te0=  1700 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.086 [-0.150, -0.021] (bootstrap 95%), T0-only 17, eq-only 5, exact McNemar p = 0.0169
+   sign Te0=  2000 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.086 [-0.157, -0.014] (bootstrap 95%), T0-only 19, eq-only 7, exact McNemar p = 0.0290
+   sign Te0=  2300 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.150 [-0.236, -0.064] (bootstrap 95%), T0-only 30, eq-only 9, exact McNemar p = 0.0011
+   sign Te0=  2600 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.114 [-0.200, -0.029] (bootstrap 95%), T0-only 28, eq-only 12, exact McNemar p = 0.0166
+   sign Te0=  2900 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.086 [-0.171, +0.000] (bootstrap 95%), T0-only 26, eq-only 14, exact McNemar p = 0.0807
+   sign ALL d=2-8 vs campaign A: n=1120 pairs, dP(eq-T0) = -0.054 [-0.081, -0.029] (bootstrap 95%), T0-only 146, eq-only 85, exact McNemar p = 0.0001
+   tend Te0=   800 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = +0.064 [+0.000, +0.129] (bootstrap 95%), T0-only 6, eq-only 15, exact McNemar p = 0.0784
+   tend Te0=  1100 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.207 [-0.286, -0.129] (bootstrap 95%), T0-only 33, eq-only 4, exact McNemar p = 0.0000
+   tend Te0=  1400 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.250 [-0.343, -0.157] (bootstrap 95%), T0-only 43, eq-only 8, exact McNemar p = 0.0000
+   tend Te0=  1700 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.164 [-0.236, -0.093] (bootstrap 95%), T0-only 26, eq-only 3, exact McNemar p = 0.0000
+   tend Te0=  2000 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.121 [-0.193, -0.050] (bootstrap 95%), T0-only 23, eq-only 6, exact McNemar p = 0.0023
+   tend Te0=  2300 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.057 [-0.107, -0.007] (bootstrap 95%), T0-only 10, eq-only 2, exact McNemar p = 0.0386
+   tend Te0=  2600 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = +0.007 [-0.029, +0.043] (bootstrap 95%), T0-only 3, eq-only 4, exact McNemar p = 1.0000
+   tend Te0=  2900 d=2-8 vs campaign A: n=140 pairs, dP(eq-T0) = -0.029 [-0.071, +0.007] (bootstrap 95%), T0-only 6, eq-only 2, exact McNemar p = 0.2891
+   tend ALL d=2-8 vs campaign A: n=1120 pairs, dP(eq-T0) = -0.095 [-0.119, -0.071] (bootstrap 95%), T0-only 150, eq-only 44, exact McNemar p = 0.0000
+   tend ALL d=1-8 vs production ledger (t_end): n=1280 pairs, dP(eq-T0) = -0.073 [-0.095, -0.053] (bootstrap 95%), T0-only 141, eq-only 47, exact McNemar p = 0.0000
+
+== PD-4: pre-stated checks
+   headline 1100 K d=6: sign (17, 20), tend (11, 20)
+   long dwell, Te0>=2000 K, d=7-8: cells with P_sign <= 0.80: 8/8 (2000,7) 0.70, (2000,8) 0.55, (2300,7) 0.65, (2300,8) 0.40, (2600,7) 0.60, (2600,8) 0.55, (2900,7) 0.60, (2900,8) 0.65
+   P_sign at d=2 for Te0>=1400 K: 1400: 0.90, 1700: 1.00, 2000: 1.00, 2300: 1.00, 2600: 1.00, 2900: 0.95
+   RULE PD-mono: 'd_c decreases monotonically with Te0' stated only if bootstrap fraction >= 0.95 -> 0.993 -> STATE
+   RULE PD-dwell: 'reduction at high Te0 for long dwell' kept only if >= 5/8 cells have P_sign <= 0.80 -> 8/8 -> KEEP
+   mean m_z at the pulse start (PD, n=1280): Fe +0.664, Gd -0.490
+
+== S: damping / anisotropy at 1100 K d=6 (x1.0 = PD cell); Fisher vs x1.0 on the sign criterion
+   x1.0 (PD)      sign 0.85 [0.64,0.95]  | prod20 0.85 [0.64,0.95]  | tend 0.55 [0.34,0.74] 
+   alpha x0.5     sign 1.00 [0.84,1.00]  | prod20 1.00 [0.84,1.00]  | tend 0.05 [0.01,0.24]   Fisher vs x1.0 p=0.231 | T0-start sign 1.00 [0.84,1.00] 
+   alpha x0.75    sign 1.00 [0.84,1.00]  | prod20 1.00 [0.84,1.00]  | tend 0.25 [0.11,0.47]   Fisher vs x1.0 p=0.231 | T0-start sign 1.00 [0.84,1.00] 
+   alpha x1.5     sign 0.90 [0.70,0.97]  | prod20 0.90 [0.70,0.97]  | tend 0.50 [0.30,0.70]   Fisher vs x1.0 p=1.000 | T0-start sign 1.00 [0.84,1.00] 
+   K x0.5         sign 0.70 [0.48,0.85]  | prod20 0.75 [0.53,0.89]  | tend 0.35 [0.18,0.57]   Fisher vs x1.0 p=0.451 | T0-start sign 1.00 [0.84,1.00] 
+   K x0.75        sign 0.85 [0.64,0.95]  | prod20 0.80 [0.58,0.92]  | tend 0.55 [0.34,0.74]   Fisher vs x1.0 p=1.000 | T0-start sign 0.85 [0.64,0.95] 
+   K x1.5         sign 1.00 [0.84,1.00]  | prod20 1.00 [0.84,1.00]  | tend 0.60 [0.39,0.78]   Fisher vs x1.0 p=0.231 | T0-start sign 1.00 [0.84,1.00] 
+   RULE S: points differing from x1.0 (Fisher p <= 0.05): none
+
+== C: composition at 1100 K d=6 (x=0.25 is not on the grid; PD 1100/6 is x=0.25)
+   x=0.18         sign 0.85 [0.64,0.95]  | prod20 0.65 [0.43,0.82]  | tend 0.05 [0.01,0.24]  | T0-start sign 1.00 [0.84,1.00]  m_start Fe +0.717 Gd -0.530
+   x=0.20         sign 0.80 [0.58,0.92]  | prod20 0.70 [0.48,0.85]  | tend 0.20 [0.08,0.42]  | T0-start sign 1.00 [0.84,1.00]  m_start Fe +0.716 Gd -0.529
+   x=0.22         sign 0.90 [0.70,0.97]  | prod20 0.90 [0.70,0.97]  | tend 0.45 [0.26,0.66]  | T0-start sign 1.00 [0.84,1.00]  m_start Fe +0.679 Gd -0.501
+   x=0.24         sign 0.95 [0.76,0.99]  | prod20 0.90 [0.70,0.97]  | tend 0.50 [0.30,0.70]  | T0-start sign 1.00 [0.84,1.00]  m_start Fe +0.687 Gd -0.505
+   x=0.26         sign 0.95 [0.76,0.99]  | prod20 0.95 [0.76,0.99]  | tend 0.40 [0.22,0.61]  | T0-start sign 1.00 [0.84,1.00]  m_start Fe +0.664 Gd -0.489
+   x=0.28         sign 0.85 [0.64,0.95]  | prod20 0.85 [0.64,0.95]  | tend 0.85 [0.64,0.95]  | T0-start sign 1.00 [0.84,1.00]  m_start Fe +0.675 Gd -0.495
+   x=0.30         sign 0.80 [0.58,0.92]  | prod20 0.75 [0.53,0.89]  | tend 0.60 [0.39,0.78]  | T0-start sign 0.90 [0.70,0.97]  m_start Fe +0.684 Gd -0.507
+   x=0.32         sign 0.85 [0.64,0.95]  | prod20 0.85 [0.64,0.95]  | tend 0.45 [0.26,0.66]  | T0-start sign 0.50 [0.30,0.70]  m_start Fe +0.680 Gd -0.505
+   window (P_sign >= 0.5): 0.18-0.32
+   compensation from pulse-start |m_z| (300 K): x = 0.255; T=0: x = 0.201
+   (T0-start window from scans_summary.txt: compare; rewrite if an end moves by more than one grid step)
+
+== Z / F at 800 K d=5 (reference N_side=13, 0 T = PD cell); Fisher vs reference, sign criterion
+   ref N13 0T     sign 0.55 [0.34,0.74]  | prod20 0.55 [0.34,0.74]  | tend 0.30 [0.15,0.52] 
+   Z nside=16     sign 0.70 [0.48,0.85]  | prod20 0.70 [0.48,0.85]  | tend 0.20 [0.08,0.42]   Fisher p=0.514
+   Z nside=18     sign 0.40 [0.22,0.61]  | prod20 0.40 [0.22,0.61]  | tend 0.20 [0.08,0.42]   Fisher p=0.527
+   RULE Z: kept (no point differs)
+   F bz=0.5       sign 0.90 [0.70,0.97]  | prod20 0.95 [0.76,0.99]  | tend 0.35 [0.18,0.57]   Fisher p=0.031
+   F bz=10        sign 0.60 [0.39,0.78]  | prod20 0.60 [0.39,0.78]  | tend 0.40 [0.22,0.61]   Fisher p=1.000
+   RULE F: dependence reported: 0.5
+

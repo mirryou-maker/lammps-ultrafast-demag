@@ -1,0 +1,20 @@
+#!/bin/sh
+#PBS -N lt__CAMP___K0_
+#PBS -q workq
+#PBS -l select=1:ncpus=20
+#PBS -l walltime=48:00:00
+#PBS -j oe
+#PBS -r n
+# Long-tail re-runs (paper/revision/longtail/lt_campaign.py), campaign __CAMP__,
+# workers __K0__..__K0__+19 of __NW__. Every run 20 ps. Resumable: resubmit the
+# same script and finished runs are skipped (ledger shards results/lt_ledger_*).
+# Placeholders are filled by submit_lt.sh (no qsub -v together with -V).
+cd /scratch/cyyou68/ultrafast/rev2026/paper/revision/longtail
+. /home/cyyou68/activate_sci.sh
+export LMP_EXE=/home/cyyou68/repos/lammps/build-rev/lmp OMP_NUM_THREADS=1
+for i in $(seq 0 19); do
+  k=$((__K0__ + i))
+  python lt_campaign.py run __CAMP__ --worker $k --nworkers __NW__ > logs/__CAMP___w$k.log 2>&1 &
+done
+wait
+python lt_campaign.py status

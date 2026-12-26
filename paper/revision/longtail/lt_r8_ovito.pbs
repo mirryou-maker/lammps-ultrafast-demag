@@ -1,0 +1,12 @@
+#!/bin/sh
+#PBS -N r8ovito
+#PBS -q workq
+#PBS -l select=1:ncpus=1
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -r n
+# One headline run (1100 K, d 6, rep 0, 300 K start) re-run with a per-atom spin dump (lt_r8_ovito.py).
+cd /scratch/cyyou68/ultrafast/rev2026/paper/revision/longtail
+. /home/cyyou68/activate_sci.sh
+export LMP_EXE=/home/cyyou68/repos/lammps/build-rev/lmp PYTHONHASHSEED=0 OMP_NUM_THREADS=1
+python lt_r8_ovito.py > logs/r8_ovito.log 2>&1

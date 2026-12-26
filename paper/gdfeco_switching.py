@@ -329,6 +329,11 @@ def classify_switching(rows):
 
 
 def main():
+    print("WARNING: gdfeco_switching.py run directly uses its exploratory module defaults "
+          "(alpha=0.1, J_FeFe=0.028087 eV, mu_Fe=2.217 muB, FDT noise correction OFF).\n"
+          "These are NOT the manuscript's production settings (set R with mu_fdt). For the "
+          "manuscript model use examples/gdfeco_headline/run_headline.py or the drivers in "
+          "paper/revision/longtail/ (they call phase2_campaign.apply_set('R')).\n", flush=True)
     data_path = RUN_DIR / "gdfeco.data"
     n_atoms, n_gd = build_data_file(data_path)
     print(f"Box: {n_atoms} atoms ({n_gd} Gd, {n_atoms - n_gd} Fe, "

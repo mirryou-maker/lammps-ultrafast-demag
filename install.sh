@@ -10,6 +10,7 @@ if [ -z "$LAMMPS_ROOT" ] || [ ! -d "$LAMMPS_ROOT/src" ]; then
 fi
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
+LAMMPS_ROOT="$(cd "$LAMMPS_ROOT" && pwd)"   # absolute, so the printed hints work from any directory
 
 echo "Copying new fixes into $LAMMPS_ROOT/src/ ..."
 cp "$HERE/src/fix_langevin_spin_ttm.cpp" "$HERE/src/fix_langevin_spin_ttm.h" \
@@ -29,6 +30,8 @@ replace "$HERE/src/fix_nve_spin.cpp.patched"      "$LAMMPS_ROOT/src/SPIN/fix_nve
 replace "$HERE/src/fix_nve_spin.h.patched"        "$LAMMPS_ROOT/src/SPIN/fix_nve_spin.h"
 replace "$HERE/src/fix_ttm.cpp.patched"           "$LAMMPS_ROOT/src/EXTRA-FIX/fix_ttm.cpp"
 replace "$HERE/src/fix_ttm.h.patched"             "$LAMMPS_ROOT/src/EXTRA-FIX/fix_ttm.h"
+replace "$HERE/src/fix_ttm_mod.cpp.patched"       "$LAMMPS_ROOT/src/EXTRA-FIX/fix_ttm_mod.cpp"
+replace "$HERE/src/fix_ttm_mod.h.patched"         "$LAMMPS_ROOT/src/EXTRA-FIX/fix_ttm_mod.h"
 
 cat <<EOF
 

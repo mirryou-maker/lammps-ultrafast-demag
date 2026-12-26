@@ -9,6 +9,7 @@ $ErrorActionPreference = "Stop"
 if (-not (Test-Path (Join-Path $LammpsRoot "src"))) {
     Write-Error "Usage: .\install.ps1 <lammps-root>  (directory containing src\ and cmake\)"
 }
+$LammpsRoot = (Resolve-Path $LammpsRoot).Path   # absolute, so the printed hints work from any directory
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 Write-Host "Copying new fixes into $LammpsRoot\src\ ..."
@@ -23,6 +24,8 @@ $map = @{
     "fix_nve_spin.h.patched"        = "src\SPIN\fix_nve_spin.h"
     "fix_ttm.cpp.patched"           = "src\EXTRA-FIX\fix_ttm.cpp"
     "fix_ttm.h.patched"             = "src\EXTRA-FIX\fix_ttm.h"
+    "fix_ttm_mod.cpp.patched"       = "src\EXTRA-FIX\fix_ttm_mod.cpp"
+    "fix_ttm_mod.h.patched"         = "src\EXTRA-FIX\fix_ttm_mod.h"
 }
 foreach ($k in $map.Keys) {
     $dst = Join-Path $LammpsRoot $map[$k]

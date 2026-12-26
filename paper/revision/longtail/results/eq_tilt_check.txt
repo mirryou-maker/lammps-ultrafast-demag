@@ -1,0 +1,4 @@
+POST HOC (written 2026-12-23 after the independent review of that day; not pre-registered).
+PD runs: 1280 in 64 cells; start m_z,Fe mean 0.664 (sd 0.115), m_z,Gd mean -0.490 (sd 0.086)
+ratio to equilibrium |m| (PROD 300 K: Fe 0.7452, Gd 0.5492): Fe 0.891, Gd 0.892 -> common tilt ~ 27 deg
+non-saturated cells: 48 (960 runs); centred start m_z,Fe, switched minus unswitched = -0.0009; stratified permutation p = 0.895 (20000 permutations)

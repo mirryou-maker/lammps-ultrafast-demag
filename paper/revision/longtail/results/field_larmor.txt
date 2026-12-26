@@ -1,0 +1,12 @@
+B=10.0 scale=False Fe: f=475.75 GHz  f/B=47.575 GHz/T  (gamma_e/2pi=27.99) mz_end=0.8099 |m|xy=0.5842
+B=10.0 scale=False Gd: f=471.75 GHz  f/B=47.175 GHz/T  (gamma_e/2pi=27.99) mz_end=-0.6978 |m|xy=0.7019
+B=10.0 scale=True Fe: f=537.50 GHz  f/B=53.750 GHz/T  (gamma_e/2pi=27.99) mz_end=0.8660 |m|xy=0.5000
+B=10.0 scale=True Gd: f=537.50 GHz  f/B=53.750 GHz/T  (gamma_e/2pi=27.99) mz_end=-0.8660 |m|xy=0.5000
+B=5.0 scale=False Fe: f=185.79 GHz  f/B=37.158 GHz/T  (gamma_e/2pi=27.99) mz_end=0.8383 |m|xy=0.5444
+B=5.0 scale=False Gd: f=184.91 GHz  f/B=36.983 GHz/T  (gamma_e/2pi=27.99) mz_end=-0.7829 |m|xy=0.6183
+B=5.0 scale=True Fe: f=268.75 GHz  f/B=53.750 GHz/T  (gamma_e/2pi=27.99) mz_end=0.8660 |m|xy=0.5000
+B=5.0 scale=True Gd: f=268.75 GHz  f/B=53.750 GHz/T  (gamma_e/2pi=27.99) mz_end=-0.8660 |m|xy=0.5000
+B=0.25 scale=False Fe: f=6.68 GHz  f/B=26.729 GHz/T  (gamma_e/2pi=27.99) mz_end=0.8650 |m|xy=0.5018
+B=0.25 scale=False Gd: f=6.71 GHz  f/B=26.821 GHz/T  (gamma_e/2pi=27.99) mz_end=-0.8629 |m|xy=0.5054
+B=0.25 scale=True Fe: f=13.44 GHz  f/B=53.750 GHz/T  (gamma_e/2pi=27.99) mz_end=0.8660 |m|xy=0.5000
+B=0.25 scale=True Gd: f=13.44 GHz  f/B=53.750 GHz/T  (gamma_e/2pi=27.99) mz_end=-0.8660 |m|xy=0.5000

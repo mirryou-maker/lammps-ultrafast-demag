@@ -1,0 +1,10 @@
+POST HOC (written 2026-12-23; the numbers were first computed by hand on 2026-12-09).
+seeds [21, 22, 23, 24, 25, 26, 27, 28]
+slab: depth (slope arm mean) = 0.256
+  slope - flat: min<|m|> diff +0.0067 [+0.0007, +0.0127] (Welch df 10.1); largest |end| / depth = 5.0%
+  slope - frozen: min<|m|> diff -0.0010 [-0.0056, +0.0036] (Welch df 12.1); largest |end| / depth = 2.2%
+  largest over both comparisons: 5.0% of the depth
+front: depth (slope arm mean) = 0.537
+  slope - flat: min<|m|> diff +0.0230 [-0.0053, +0.0514] (Welch df 11.7); largest |end| / depth = 9.6%
+  slope - frozen: min<|m|> diff +0.0104 [-0.0121, +0.0329] (Welch df 13.7); largest |end| / depth = 6.1%
+  largest over both comparisons: 9.6% of the depth

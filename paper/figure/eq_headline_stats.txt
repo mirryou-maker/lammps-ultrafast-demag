@@ -1,0 +1,30 @@
+headline 1100 K d6, 300 K start (R8 runs = EQ PD), n = 20
+switched: sign 17/20, t_end 11/20
+tau_Fe = 0.508 +/- 0.049 ps, tau_Gd = 1.151 +/- 0.324 ps (n = 20; fit |m_z| = m0 exp(-t/tau), 0-0.5 ps), ratio 2.26
+ratio of means, bootstrap over reps (20000, seed 20261222): 95% CI [2.10, 2.49]
+same-sign interval (> 1 sample) in 3/20 runs, median 0.080 ps; among the 17 sign-switched runs: 3/17, median 0.080 ps
+pulse-start m_z (mean): Fe +0.658, Gd -0.485
+sign-switched runs: first m_Fe < -0.02 at median 1.33 ps [1.07, 1.71], first m_Gd > +0.02 at median 3.10 ps [2.63, 3.42]; Gd later than Fe in 17/17
+PD (n = 1280): switched at 20 ps (sign) 959, at t_end 154; switched at 20 ps but not at t_end 807; switched at t_end but not at 20 ps 2
+
+rep  0: sign 1 tend 1 tau_Fe 0.508 tau_Gd 1.126 same-sign 0.000 ps
+rep  1: sign 0 tend 0 tau_Fe 0.633 tau_Gd 2.387 same-sign 0.000 ps
+rep  2: sign 1 tend 1 tau_Fe 0.510 tau_Gd 1.144 same-sign 0.016 ps [2.01,2.02]
+rep  3: sign 1 tend 0 tau_Fe 0.442 tau_Gd 0.932 same-sign 0.000 ps
+rep  4: sign 1 tend 1 tau_Fe 0.510 tau_Gd 1.124 same-sign 0.000 ps
+rep  5: sign 1 tend 1 tau_Fe 0.524 tau_Gd 1.084 same-sign 0.000 ps
+rep  6: sign 1 tend 1 tau_Fe 0.529 tau_Gd 1.252 same-sign 0.000 ps
+rep  7: sign 1 tend 1 tau_Fe 0.482 tau_Gd 1.056 same-sign 0.000 ps
+rep  8: sign 1 tend 1 tau_Fe 0.523 tau_Gd 1.062 same-sign 0.320 ps [1.64,1.96]
+rep  9: sign 1 tend 0 tau_Fe 0.419 tau_Gd 0.803 same-sign 0.000 ps
+rep 10: sign 0 tend 0 tau_Fe 0.512 tau_Gd 1.113 same-sign 0.000 ps
+rep 11: sign 1 tend 0 tau_Fe 0.506 tau_Gd 1.055 same-sign 0.000 ps
+rep 12: sign 1 tend 1 tau_Fe 0.528 tau_Gd 1.294 same-sign 0.000 ps
+rep 13: sign 0 tend 0 tau_Fe 0.398 tau_Gd 0.608 same-sign 0.000 ps
+rep 14: sign 1 tend 1 tau_Fe 0.508 tau_Gd 0.993 same-sign 0.000 ps
+rep 15: sign 1 tend 0 tau_Fe 0.556 tau_Gd 1.246 same-sign 0.000 ps
+rep 16: sign 1 tend 0 tau_Fe 0.525 tau_Gd 1.179 same-sign 0.080 ps [1.45,1.53]
+rep 17: sign 1 tend 1 tau_Fe 0.498 tau_Gd 1.130 same-sign 0.000 ps
+rep 18: sign 1 tend 1 tau_Fe 0.494 tau_Gd 1.163 same-sign 0.000 ps
+rep 19: sign 1 tend 0 tau_Fe 0.563 tau_Gd 1.264 same-sign 0.000 ps
+figure run rep 0: same-sign total (both > 0.02) 0.76 ps, from 1.38 to 2.90 ps; with 0.05: 0 samples
