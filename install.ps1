@@ -9,6 +9,7 @@ $ErrorActionPreference = "Stop"
 if (-not (Test-Path (Join-Path $LammpsRoot "src"))) {
     Write-Error "Usage: .\install.ps1 <lammps-root>  (directory containing src\ and cmake\)"
 }
+$LammpsRoot = (Resolve-Path $LammpsRoot).Path   # absolute, so the printed hints work from any directory
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 Write-Host "Copying new fixes into $LammpsRoot\src\ ..."

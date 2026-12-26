@@ -10,6 +10,7 @@ if [ -z "$LAMMPS_ROOT" ] || [ ! -d "$LAMMPS_ROOT/src" ]; then
 fi
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
+LAMMPS_ROOT="$(cd "$LAMMPS_ROOT" && pwd)"   # absolute, so the printed hints work from any directory
 
 echo "Copying new fixes into $LAMMPS_ROOT/src/ ..."
 cp "$HERE/src/fix_langevin_spin_ttm.cpp" "$HERE/src/fix_langevin_spin_ttm.h" \

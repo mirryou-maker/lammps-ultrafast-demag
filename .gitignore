@@ -27,6 +27,13 @@ src/*
 !src/fix_ttm_mod.cpp.patched
 !src/fix_ttm_mod.h.patched
 
+# --- runnable examples ---
+!examples/
+!examples/**/
+examples/**/out/
+!examples/**/*.py
+!examples/**/*.md
+
 # --- paper figure sources: simulation drivers, analysis scripts, data ---
 !paper/
 paper/*
