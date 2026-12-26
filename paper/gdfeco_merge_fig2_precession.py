@@ -29,10 +29,16 @@ t_ps, mz_fe, mnorm_fe = d["time_ps"], d["magz"], d["magnorm"]
 p = np.genfromtxt(HERE / "longprecession.csv", delimiter=",", names=True)
 t_ns = p["step"] * DT / 1000.0
 mx, my, mz_prec = p["mx"], p["my"], p["mz"]
-mperp = np.hypot(mx, my)
-w_ref = 2 * K_ANISO / HBAR * np.mean(mz_prec[:20])
-rate_ref = ALPHA * w_ref / (1 + ALPHA ** 2)
-env = mperp[0] * np.exp(-rate_ref * (t_ns * 1000.0))
+# Analytic envelope that follows theta(t) (2026-12-26 correction; the earlier
+# version used exp(-alpha*omega(theta0)*t) with the initial angle fixed, see
+# paper/old/gdfeco_merge_fig2_precession_backup_2026-12-26.py). The numbers and the
+# envelope come from the same function as make_longprecession.py:
+# exact uniaxial LLG, tan theta(t) = tan theta0 exp(-lambda w0 t), m_perp = |m| sin theta(t).
+from make_longprecession import theta_following_analysis
+_a = theta_following_analysis(np.column_stack([p["step"], mx, my, mz_prec]))
+env = _a["env"]
+print(f"panel (c,d): phase rel err {_a['phase_err']:.2e} over {_a['periods']:.1f} periods; "
+      f"tan(theta) decay rel err {_a['decay_err']:.2e}")
 
 fig, axes = plt.subplots(2, 2, figsize=(11, 8))
 (axa, axb), (axc, axd) = axes
