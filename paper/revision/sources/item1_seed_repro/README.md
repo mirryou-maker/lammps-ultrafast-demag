@@ -25,4 +25,4 @@ ubuntu98 (i7-12700KF), 1 rank, 1 thread. `compare.py` -> `compare.out`:
 - all 130 thermo lines identical to the printed precision (10 significant digits) on the two machines;
 - final m_z,Fe = -0.0128, m_z,Gd = +0.0024, switched = 0 on both.
 - The same cell from the scan (R_T2600_d1.25, ubuntu98, 8 concurrent jobs) again gives -0.0128 / +0.0024.
-Raw logs: out_ubuntu94/, out_ubuntu98/, scan_out/. Remote copies: ~/work/srchunt_repro_2026-12-26 on both hosts.
+Raw logs: out_ubuntu94/, out_ubuntu98/, scan_out/. Remote copies (~/work/srchunt_repro_2026-12-26 on both hosts) were deleted 2026-12-26; the files here are the only copy.

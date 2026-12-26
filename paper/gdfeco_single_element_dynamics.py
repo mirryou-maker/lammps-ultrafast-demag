@@ -129,8 +129,11 @@ def main():
     axes[1].set_ylabel("$m_z$")
     axes[1].text(-0.08, 1.05, "(b)", transform=axes[1].transAxes, fontsize=15, fontweight="bold")
     fig.tight_layout()
-    fig.savefig(HERE / "fig_single_fe_dynamics.png", dpi=200)
-    print(f"saved single_fe_dynamics.csv, fig_single_fe_dynamics.png "
+    # Quick-look only. The manuscript figure is figure/fig_single_fe_dynamics.png,
+    # made by gdfeco_merge_fig2_precession.py from single_fe_dynamics.csv. Writing the
+    # old name here would shadow it in pdflatex (paper/ root is searched first).
+    fig.savefig(HERE / "quicklook_single_fe_dynamics.png", dpi=200)
+    print(f"saved single_fe_dynamics.csv, quicklook_single_fe_dynamics.png "
           f"(n={len(rows)} rows, final mz={mz[-1]:.3f}, final |m|={mnorm[-1]:.3f})")
 
 
